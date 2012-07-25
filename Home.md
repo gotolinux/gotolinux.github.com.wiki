@@ -1,1 +1,17 @@
-Welcome to the gotolinux.github.com wiki!
+# Welcome to GotoLinux!
+
+## Project Design Goals
+
+* **New File Hierarchy Standard** - GotoLinux has a file system layout based on that of GoboLinux. GoboLinux pioneered a smart, progressive file layout standard that pushes past the outdated and entrenched FHS. Among others innovative design allows multiple versions of the same program to be installed without file conflicts.
+
+* **Lightweight Pristine Core** - Borrowing from innovations of TinyCore Linux, GotoLinux is a lightweight distribution with a pristine core image that is never altered. All applications installed beyond the core are stored independently and applied dynamically.
+
+* **Rolling Releases** - Like Arch Linux, all applications outside of the core are released on a continuous basis, and with the minimum customization.
+
+* **Promote Scripting Languages** - Promotes the use of scripting languages such as Javascript, Coffeescript, Lisp and Ruby and so forth, over more traditional compiled programs written in C/C++ and Java wherever possible.
+
+* **Advanced File Management System** - GotoLinux provides a high-level system for accessing user files. Each file is assigned a GUID (global unique id) and is saved via this number. Links are then used to tie the file into variant groups, e.g. the usual hierarchical location, and a content based checksum, which allows the file system manager to identify and eliminate duplicate files.
+
+* **Advanced User Interface** - Built on web technologies, GotoLinux provides a single coherent interface for the primary uses of a computer. The underlying idea of the system is that Data is fundamental, not Apps. Apps are simply Views and Tools for working with Data.
+
+* **Scriptable Window Manager** - While not available in the early versions, ultimately a window manager built on web technologies is planned.
