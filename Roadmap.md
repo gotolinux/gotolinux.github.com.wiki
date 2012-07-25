@@ -1,5 +1,7 @@
 # Roadmap
 
+## I. Platform
+
 ### 1. TinyCore
 
 GotoLinux will use TinyCore as its foundation. Using a pre-existing foundation will make it a lot easier to to get up and running quickly, in comparison to having to build and maintain a whole new system from the ground up, a la LFS. TinyCore is also petite, unlike other distributions that are commonly used as foundations (Slackware, Fedora, Gentoo, Debian and Ubuntu). Plus we gain TinyCore's "pristine core" design, so we don't have to reinvent the wheel in that regard. While significant tweaks to that system will be necessary to fit with the GotoLinux goals, those changes are a short jaunt compared to redoing it all from from scratch. And with any luck, they may also contribute back to TinyCore as well. The only challenge here is how the compile and package system taken from GoboLinux can be harmonized with TinyCore's app modules. 
@@ -26,3 +28,8 @@ As much as reasonably feasible, the default set of end-user applications will co
 ### 5. Live CD and Installer
 
 The last set to getting the base distro up and running is the Live CD and Installer.
+
+## II. User Experience
+
+
+## III. Marketing
