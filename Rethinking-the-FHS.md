@@ -40,17 +40,16 @@ In this layout, `Share` is available to everyone in the system, and has the same
 
 A noticeable problem with this layout however is that it prevents all the Variable and especially Temporary directories from mounting to a single mount point. It also makes it somewhat awkward for certain shared directories such as `/Share/Programs` to be mounted to the SSD, while others are not (due to size constraints on the SSD for example). 
 
-One solution to this is to invert the design. Each directory (`Depot`, `Desktop`, `Files`, `Media`, `Programs`, `Settings`, `Variable` and `Temporary`) could be moved to the root and each would have the same sub-directory structure: `Share` and `Users`. That is interesting because it largely reflects the root layout of the current FHS (less the esoteric names), i.e. `usr -> Programs`, `etc -> Settings/Share`, 'home -> Files`, `var -> Variable` and `tmp -> Temporary`.
-
-
-
-Program is also expanded.
+One solution to this is to invert the design. Each directory, `Depot`, `Desktop`, and so on, could be moved to the root and each would have the same sub-directory structure: `Share` and `Users`. That is interesting because it largely reflects the root layout of the current FHS (less the esoteric names)
 
 ```
-    Programs/
-      Aliens/
-        LuaRocks/
-        RubyGems/
-      Standard/
-      Plugins/
+  usr  -> Programs
+  etc  -> Settings
+  home -> Files
+  var  -> Variable
+  tmp  -> Temporary
 ```
+
+Not that these are precisely the same, clearly. But they do demonstrate a similar structure. Another advantage is that it prevents end-users from "mucking-up" their home directories and not keeping to this structure.
+
+We may be on to something here. In the next post we will consider this layout in more detail to see if it meets the project's goals.
