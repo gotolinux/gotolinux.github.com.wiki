@@ -6,7 +6,6 @@ Lets reconsider the standard file hierarchy of system afresh by asking a few que
 
 2. Why are most media files private anyway? If you think about it, many files we keep in out home directories may just as well be shared with the rest of the users of the system. We don't often consider this because most home computers tend to have a single dominate user, or multiple users just share a single account. This occurs more often on corporate servers, but the in these case special methods of file sharing are generally employed via the network, such as FTP or SCM systems. Until recently these approaches even lacked standards with regard to the FHS, until `srv/` was finally introduced.
 
-
 Taking these idea into consideration, I have began to rethink the file hierarchy. Consider this structure:
 
 ```
@@ -15,25 +14,18 @@ Taking these idea into consideration, I have began to rethink the file hierarchy
     Devices/
     Modules/
     Objects/
-    Settings/
     Status/
+    Settings/
     Variable/
-      tmp
-  /Library/
+    Temporary/
+  /Share/
     Depot/
     Desktop/
     Media/
-      Music/
-      Videos/
     Programs/
-      Aliens/
-        LuaRocks/
-        RubyGems/
-      Standard/
-      Plugins/
     Settings/
     Variable/
-      tmp/
+    Temporary/
   /Users/
     foo/
       Depot/
@@ -42,6 +34,46 @@ Taking these idea into consideration, I have began to rethink the file hierarchy
       Programs/
       Settings/
       Variable/
-        tmp/
+      Temporary/
 
+```
+
+A noticeable problem with this layout however is that it prevents all the Variable and Temporary directories from mounting to a single mount point. It also makes it somewhat awkward if `/Share/Programs` is mounted to the HDD, while the rest of `/Share` is not because of size constraints on the SSD. One solution this is to invert the design.
+
+```
+  /Depot/
+    Share/
+    Users/
+      foo/
+  /Media/
+    Share/
+    Users/
+      foo/
+  /Programs/
+    Share/
+    Users/
+      foo/
+  /Settings/
+    Share/
+    Users/
+      foo/
+  /Variable/
+    Share/
+    Users/
+      foo/
+  /Temporary/
+    Share/
+    Users/
+      foo/
+```
+
+Program is also expanded.
+
+```
+    Programs/
+      Aliens/
+        LuaRocks/
+        RubyGems/
+      Standard/
+      Plugins/
 ```
