@@ -13,6 +13,7 @@ Taking these idea into consideration, I have began to rethink the file hierarchy
     Boot/
     Devices/
     Modules/
+    Mount/
     Objects/
     Status/
     Settings/
@@ -38,34 +39,24 @@ Taking these idea into consideration, I have began to rethink the file hierarchy
 
 ```
 
-A noticeable problem with this layout however is that it prevents all the Variable and Temporary directories from mounting to a single mount point. It also makes it somewhat awkward if `/Share/Programs` is mounted to the HDD, while the rest of `/Share` is not because of size constraints on the SSD. One solution this is to invert the design.
+A noticeable problem with this layout however is that it prevents all the Variable and especially Temporary directories from mounting to a single mount point. It also makes it somewhat awkward for certain shared directories such as `/Share/Programs` to be mounted to the SSD, while others are not, due of size constraints on the SSD, for instance. One solution to this is to invert the design. Each directory (`Depot`, `Desktop`, `Media`, `Programs`, `Settings`, `Variable` and `Temporary`) could be moved to the root and each would have the same sub-directory structure:
 
 ```
-  /Depot/
-    Share/
-    Users/
-      foo/
-  /Media/
-    Share/
-    Users/
-      foo/
-  /Programs/
-    Share/
-    Users/
-      foo/
-  /Settings/
-    Share/
-    Users/
-      foo/
-  /Variable/
-    Share/
-    Users/
-      foo/
-  /Temporary/
     Share/
     Users/
       foo/
 ```
+
+That is interesting because it largely reflects the layout of the current FHS, less the esoteric names of course.
+
+```
+  usr  -> Programs
+  etc  -> Settings/Share
+  var  -> Variable
+  tmp  -> Temporary
+```
+
+
 
 Program is also expanded.
 
