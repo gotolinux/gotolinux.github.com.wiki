@@ -1,6 +1,6 @@
 # Closer Look at Programs
 
-Thus far we in our design progression, Program has a layout of:
+Thus far we in our design progression, `Programs` has a layout of:
 
 ```
   /Programs/
