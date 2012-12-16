@@ -67,8 +67,8 @@ Right off that bat we have an issue with primary HHD partition, since three diff
     Depot/
 ```
 
-You may have also wondered about the partition for `/Kernel/Boot`. While not necessary, I have often heard that it is a wise precaution to have these files on their own partition. Which brings us to another point. Notice that three partitions are mounted *sub-directories*: `/System/Variable/tmp`, `/System/Variable` and `/Kernel/Boot`. Perhaps that's an indication that these locations should actually be "topside". Might we instead move them up to make `/Boot` and `/Variable`? Mounting sub-directories is perfectly doable though, so it isn't necessary go this far. But it's worth some consideration.
+You may have also wondered about the partition for `/Kernel/Boot`. While not necessary, I have often heard that it is a wise precaution to have these files on their own partition. Which brings us to another point. Notice that three partitions are mounted *sub-directories*: `/Kernel/Boot`, `/System/Variable` and `/System/Variable/tmp`. Perhaps that's an indication that these locations should actually be "topside". Might we instead move them up to make `/Boot` and `/Variable`? Mounting sub-directories is perfectly doable though, so it isn't necessary go this far. But it's worth some consideration.
 
 One detraction I have with this layout is that `/Files` straddles the fence between volatile and non-volatile. Clearly the contents are generally associated to the contents of `Programs` and they won't often change. But multiple programs may share these resources which is why they are separated. So most of the contents are non-volatile, yet `Compile` can be rather volatile as compilation of programs often creates many temporary files. So `Compile`, at least, should be moved, but we might instead opt to move the entire `Files` tree to `Data`.
 
-Clearly this are still some details to be worked out on this front.
+Clearly this are still some details here still to be worked out. I &heart; what GoboLinux has done with the file hierarchy, but I think there may yet be room for improvement.
