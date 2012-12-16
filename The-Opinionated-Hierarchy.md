@@ -61,7 +61,6 @@ Returning now to question of Variable, I think the missing consideration is that
     Personal/
     Consumer/
     Saves/
-      Temporary/
     Settings/
   /Programs/
   /System/
