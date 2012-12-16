@@ -18,5 +18,5 @@
 
 ## Development Blog
 
-2012-12-16 [[File Heirarchy]]
-2012-12-14 [[Rethinking the FHS]]
+* 2012-12-16 [[File Heirarchy]]
+* 2012-12-14 [[Rethinking the FHS]]
