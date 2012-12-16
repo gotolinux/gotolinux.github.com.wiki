@@ -18,18 +18,38 @@ Per the last blog post on rethinking the file hierarchy, we came somewhat full c
 
 One adjustment that you can see that I have already made is to move "Temporary" under "Variable". Many systems are generally setup to store both of these to a single partition. To ensure the most flexibility in that regard it is best to have a single point of entry. Sub-directories can be mounted just as well, so no harm done to those who wish to have two separate partitions.
 
-As it turns out, we need to give the same consideration to `Depot`, `Desktop`, `Files`, `Media` and 
-
-
-Program is also expanded.
+We need to give the same consideration to `Depot`, `Desktop`, `Files`, `Media` and `Settings`. These are all the files on today's FHS-based systems that would be kept in `home` (for the most part). For lack of a better term, for the moment we will just call this `Data`. This leaves with the layout:
 
 ```
-    Programs/
-      Share/
-        Aliens/
-          LuaRocks/
-          RubyGems/
-        Standard/
-        Plugins/
+  /Data/
+    Depot/
+    Desktop/
+    Files/
+    Media/
+    Settings/
+  /Programs/
+  /System/
+  /Variable/
+    Temporary/
+```
+
+I do not like the term `Data` because `Variable` is also a kind of data. Perhaps that indicates `Variable` should also be under `Data`, although that is clearly at odds with the original GoboLinux hierarchy which had `Variable` under `System`. Yet, I also do not like the term `Variable` as a root directory because it, like `Data`, is so generic. Clearly there are some additional details to be considered here.
+
+So instead  of `Data` lets use the term `Content`. I did not simply jump to this term at the start because I want to point out the relation to `Variable` I mentioned in the previous paragraph. With `Data` renamed to `Content`, it also makes sense to rename `Files` to `Personal` and `Media` to `Consumer`. These are more specific terms and make the intent of the file paths much more evident.
 
 ```
+  /Content/
+    Depot/
+    Desktop/
+    Personal/
+    Consumer/
+    Settings/
+  /Programs/
+  /System/
+  /Variable/
+    Temporary/
+```
+
+Things are starting to shape up! Not quite there yet but we getting close.
+
+One might wonder about the division of `Programs` from `Content` at this point considering one of our original observations, in which we might have asked, "are not Programs a type of Content?" But this should not be confused with the fact that they are separate for the sake of optimal partitioning. Recall that under `Programs` and each of sub-directories of `Content` are `Share` and `Users` -- That's the actual achievement of our initial observations.
