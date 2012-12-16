@@ -15,3 +15,8 @@
 * **Advanced User Interface** - Built on web technologies, GotoLinux provides a single coherent interface for the primary uses of a computer. The underlying idea of the system is that Data is fundamental, not Apps. Apps are simply Views and Tools for working with Data.
 
 * **Scriptable Window Manager** - While not available in the early versions, ultimately a window manager built on web technologies is planned.
+
+## Development Blog
+
+2012-12-16 [[File Heirarchy]]
+2012-12-14 [[Rethinking the FHS]]
