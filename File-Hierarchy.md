@@ -1,6 +1,8 @@
-I plan to document as much as can the process of creating this new Linux distribution.
+# First Consideration of the File Hierarchy
 
-The first thing I need to give consideration it the File Hierarchy. GotoLinux is inheriting the basic layout of GoboLinux but I want to ensure that it fully fits the needs of times, and modify if necessary. This comes up because a modern system is more likely to have an SSD to serve up non-volatile files quickly, while still relying on a trusty HDD for long term volatile storage.
+**2012-12-14**
+
+GotoLinux is inheriting the basic layout of GoboLinux but I want to ensure that it fully fits the needs of times, and modify if necessary. This comes up because a modern system is more likely to have an SSD to serve up non-volatile files quickly, while still relying on a trusty HDD for long term volatile storage.
 
 The current GoboLinux file hierarchy is as follows:
 
@@ -69,3 +71,4 @@ You may have also wondered about the partition for `/Kernel/Boot`. While not nec
 
 One detraction I have with this layout is that `/Files` straddles the fence between volatile and non-volatile. Clearly the contents are generally associated to the contents of `Programs` and they won't often change. But multiple programs may share these resources which is why they are separated. So most of the contents are non-volatile, yet `Compile` can be rather volatile as compilation of programs often creates many temporary files. So `Compile`, at least, should be moved, but we might instead opt to move the entire `Files` tree to `Data`.
 
+Clearly this are still some details to be worked out on this front.
