@@ -18,6 +18,11 @@ Per the last blog post on rethinking the file hierarchy, we have come somewhat f
   /Temporary/
 ```
 
+And each of these, with the exception of System, has the same substructure of `Share` and `Users`.
+
+Let's now consider some addition aspects of what a file hierarchy must entail.
+
+
 ### Partitioning
 
 One important aspect of file hierarchy design that this doesn't take into account is partitioning. It is important to be able to partition a system optimally, especially today when dual storage SSD+HDD style systems are becoming common. But rather then try to arbitrarily predetermine partition groupings of these root directories, we can offer a configurable solution by adding an *optional* path call `Partitions`. With `Partitions` a systems administrator can partition the root paths as needed.
