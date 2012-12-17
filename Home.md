@@ -4,6 +4,8 @@
 
 * **New File Hierarchy Standard** - GotoLinux has a file system layout based on that of GoboLinux. GoboLinux pioneered a smart, progressive file layout standard that pushes past the outdated and entrenched FHS. Among others innovative design allows multiple versions of the same program to be installed without file conflicts.
 
+* **Cryptographic Packaging** - Use the Nix package manager as a basis, GotoLinux's packaging system will allow multiple versions and even multiple configurations of the same program to reside and even run on the same system at the same time.
+
 * **Lightweight Pristine Core** - Borrowing from innovations of TinyCore Linux, GotoLinux is a lightweight distribution with a pristine core image that is never altered. All applications installed beyond the core are stored independently and applied dynamically.
 
 * **Rolling Releases** - Like Arch Linux, all applications outside of the core are released on a continuous basis, and with the minimum customization.
