@@ -54,7 +54,7 @@ So instead  of `Data` lets use the term `Content`. I did not simply jump to this
 
 At this point, we might wonder about the division of `Programs` from `Content` considering that our original observations would have asked, "are not Programs a type of Content?" But this should not be confused with the fact that they are separate only for the sake of optimal partitioning --it is a common and even a recommended partitioning. And recall that under `Programs` and each of the sub-directories of `Content` are `Share` and `Users`. That's the actual achievement of our initial observations.
 
-Returning now to question of Variable, I think the missing consideration is that it can hold both "user saved data" and more ephemeral system related files such as logs. Clearly these are very different things and need separation. So I propose that we add `Saves` to `Content`.
+Returning now to question of Variable, I think the missing consideration is that it can hold both user saved data, such as game scores, and more ephemeral system related files such as logs. Clearly these are very different things and need separation. So I propose that we add `Saves` to `Content`.
 
 ```
   /Content/
@@ -69,5 +69,7 @@ Returning now to question of Variable, I think the missing consideration is that
   /Variable/
     Temporary/
 ```
+
+Perhaps there is a better name than `Saves`, but it will at least do for now.
 
 Things are starting to shape up! Not quite there yet but we are getting close.
