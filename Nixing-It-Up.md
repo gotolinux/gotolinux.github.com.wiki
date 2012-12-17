@@ -1,6 +1,6 @@
 # Nixing It Up
 
-I just recently (re)discovered [Nix](http://nixos.org/nix/), a package management system that has many things in common with GoboLinux's system. But also has something very important in common with Goto's plan file management system. Namely, it uses cryptographic signatures to identify programs, including details of their version, dependencies and build configurations. This allows multiple versions and even multiple configurations of the same package to reside and be run simultaneously! 
+I just recently (re)discovered [Nix](http://nixos.org/nix/), a package management system that has many things in common with GoboLinux's system. But also has something very important in common with Goto's planed file management system. Namely, it uses cryptographic signatures to identify programs, including details of their version, dependencies and build configurations. This allows multiple versions and even multiple configurations of the same package to reside and be run simultaneously! 
 
 And that is exactly what we want.
 
