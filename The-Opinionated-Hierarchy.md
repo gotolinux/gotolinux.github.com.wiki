@@ -18,9 +18,7 @@ Per the last blog post on rethinking the file hierarchy, we have come somewhat f
   /Temporary/
 ```
 
-And each of these, with the exception of System, has the same substructure of `Share` and `Users`.
-
-Let's now consider some addition aspects of what a file hierarchy must entail.
+And each of these, with the exception of System, has the same substructure of `Share` and `Users`. This is a great and innovative start. Let's now consider some additional aspects of what a good file hierarchy must entail.
 
 
 ### Partitioning
@@ -50,7 +48,7 @@ Then the root directories a simply symbolic links to the physical locations:
   /Desktop   ->  /Partitions/HDD/Desktop
   /Files     ->  /Partitions/HDD/Files
   /Media     ->  /Partitions/SSD/Media
-  /Programs  ->  /Partitions/SSD/Media
+  /Programs  ->  /Partitions/SSD/Programs
   /Settings  ->  /Partitions/HDD/Settings
   /System    ->  /Partitions/SSD/System
   /Variable  ->  /Partitions/HDD/Variable
