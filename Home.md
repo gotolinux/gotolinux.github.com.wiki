@@ -20,7 +20,7 @@
 
 ## Development Blog
 
-The intent is document as much of the though process that goes into designing and development GotoLinux as possible.
+It is our intent to document as much of the thought process that goes into designing and development GotoLinux as possible.
 
 * 2012-12-17 [[The Opinionated Hierarchy]]
 * 2012-12-16 [[Rethinking the FHS]]
