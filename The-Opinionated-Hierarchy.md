@@ -15,61 +15,78 @@ Per the last blog post on rethinking the file hierarchy, we came somewhat full c
   /Settings/
   /System/
   /Variable/
-    Temporary/
+  /Temporary/
 ```
 
-One adjustment that you can see that I have already made is to move "Temporary" under "Variable". Many systems are generally setup to store both of these to a single partition. To ensure the most flexibility in that regard it is best to have a single point of entry. Sub-directories can be mounted just as well, so no harm done to those who wish to have two separate partitions.
+### Partitioning
 
-We need to give the same consideration to `Depot`, `Desktop`, `Files`, `Media` and `Settings`. These are all the files on today's FHS-based systems that would be kept in `home` (for the most part). For lack of a better term, for the moment we will just call this `Data`. This leaves with the layout:
-
-```
-  /Data/
-    Depot/
-    Desktop/
-    Files/
-    Media/
-    Settings/
-  /Programs/
-  /System/
-  /Variable/
-    Temporary/
-```
-
-I do not like the term `Data` because `Variable` is also a kind of data. Perhaps that indicates `Variable` should also be under `Data`, although that is clearly at odds with the original GoboLinux hierarchy which had `Variable` under `System`. Yet, I also do not like the term `Variable` as a root directory because it, like `Data`, is so generic. Clearly there are some additional details to be considered here.
-
-So instead  of `Data` lets use the term `Content`. I did not simply jump to this term at the start because I want to point out the relation to `Variable` I mentioned in the previous paragraph. With `Data` renamed to `Content`, it also makes sense to rename `Files` to `Personal` and `Media` to `Consumer`. These are more specific terms and make the intent of the file paths much more evident.
+One important aspect of file hierarchy design that this doesn't take into account is partitioning. It is important to be able to partition a system optimally, especially today when dual storage SSD+HDD style systems are becoming common. But rather then try to arbitrarily predetermine partition groupings of these root directories, we can offer a configurable solution by adding an *optional* path call `Partitions`. With `Partitions` a systems administrator can partition the root paths as needed.
 
 ```
-  /Content/
-    Depot/
-    Desktop/
-    Personal/
-    Consumer/
-    Settings/
-  /Programs/
-  /System/
-  /Variable/
-    Temporary/
+  /Partitions/
+    SSD/
+      Media/
+      Programs/
+      System/
+    HDD/
+      Depot/
+      Desktop/
+      Files/
+      Settings/
+      Variable/
+    RAM/
+      Temporary/
 ```
 
-At this point, we might wonder about the division of `Programs` from `Content` considering that our original observations would have asked, "are not Programs a type of Content?" But this should not be confused with the fact that they are separate only for the sake of optimal partitioning --it is a common and even a recommended partitioning. And recall that under `Programs` and each of the sub-directories of `Content` are `Share` and `Users`. That's the actual achievement of our initial observations.
-
-Returning now to question of Variable, I think the missing consideration is that it can hold both user saved data, such as game scores, and more ephemeral system related files such as logs. Clearly these are very different things and need separation. So I propose that we add `Saves` to `Content`.
+Then the root directories a simply symbolic links to the physical locations:
 
 ```
-  /Content/
-    Depot/
-    Desktop/
-    Personal/
-    Consumer/
-    Saves/
-    Settings/
-  /Programs/
-  /System/
-  /Variable/
-    Temporary/
+  /Depot     ->  /Partitions/HDD/Depot
+  /Desktop   ->  /Partitions/HDD/Desktop
+  /Files     ->  /Partitions/HDD/Files
+  /Media     ->  /Partitions/SSD/Media
+  /Programs  ->  /Partitions/SSD/Media
+  /Settings  ->  /Partitions/HDD/Settings
+  /System    ->  /Partitions/SSD/System
+  /Variable  ->  /Partitions/HDD/Variable
+  /Temporary ->  /Partitions/RAM/Temporary
 ```
 
-Perhaps there is a better name than `Saves`, but it will at least do for now.
+### Groups
 
-Things are starting to shape up! Not quite there yet but we are getting close.
+Under each of our root directories is a standard division between `Share` and `Users`. The first is shared by all, the later contains a directory for each individual user. But what if need something in between? What if a certain *group* of users need to share files, of which other users should not be privy? For this we will introduce a new section called `Groups`. e.g.
+
+```
+  /Files/
+    Share/
+    Users/
+    Groups/      
+```
+
+`Groups`, like `Users` contains arbitrarily named paths, each representing some "walled-off" set of files. But these files do not belong to a specific user, but are intended to be shared by specific sets of users. A good use case for this are company files.
+
+
+### System vs. User Variables
+
+One variance with the original GoboLinux hierarchy that our design seems to be at odds with is the location of `Variable` at root instead of under `System`. I think the missing consideration here is that `Variable` can hold both user saved data, such as game scores, and more ephemeral system related files such as logs. There are very different things and it is tempting to separate them. Indeed where under `Variable` will these system logs reside since currently its sub-directories are `Share` and `Users`. When it comes to things like system logs, it makes some sense for them to belong the administrators files. So under `Users/root` might be a good choice. But that may be too restrictive. 
+
+We might instead use a group location like `Groups/admin`, then any user who belongs to the `admin` group can access these system variables. Another possibility is to add a `System` location along side `Share`, `Users` and `Groups`, which gives a good specific location for variable system files to reside. Of course, this `System` location wouldn't make as much sense for locations like `Desktop` or `Media`, but it could be useful under `Programs` as a place for the Kernel image and other system start-up programs. This would be a clear place for `Systems/Boot` to link, for instance. I am not sure which is best. Or perhaps both approaches have a place. Something for further consideration.
+
+
+### Desktop Shortcuts
+
+We haven't yet mentioned what is probably the biggest draw back of this design --the fact that all the different directories are spread out  and not under a single users directory. This means it's a pain to navigate for the average user because they'd have to move all the way to the root directory and back down again to their own directory when switching between different primary locations. For example, when navigating from `Files` to `Media`.
+
+We have a solution for this problem however in the form of Desktop shortcuts. In fact that is really the whole point of the Desktop --to provide shortcuts to all the things the user would be interested. Right off the bat we know what some of those are so by default a users `Desktop` folder would look like this:
+
+```
+  \Desktop\
+    Users\
+      bob\
+        Depot     -> \Depot\Users\bob\
+        Files     -> \Files\Users\bob\
+        Media     -> \Media\Users\bob\
+        Settings  -> \Settings\Users\bob\
+```
+
+Links for the other locations (`Programs`, `Variable` and `Temporary`) could also be added, but they would probably only be of interest to power users.
