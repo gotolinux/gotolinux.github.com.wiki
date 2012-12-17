@@ -2,9 +2,9 @@
 
 **2012-12-17**
 
-I am not one to usually support opinionated designs. Too often the hit walls and then become hobbled. But in the case of the a file hierarchy system, there obviously has to be some order. Otherwise no program or user could reliable interact with one another.
+I am not one to usually support opinionated designs. Too often the hit walls and then become hobbled. But in the case of the a file hierarchy system, there obviously has to be some order. Otherwise no program or user could reliably interact with one another.
 
-Per the last blog post on rethinking the file hierarchy, we came somewhat full circle and arrived at the following layout:
+Per the last blog post on rethinking the file hierarchy, we have come somewhat full circle and arrived at the following layout:
 
 ```
   /Depot/
