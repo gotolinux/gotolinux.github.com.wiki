@@ -27,7 +27,7 @@ It is our intent to document as much of the thought process that goes into desig
 * 2012-12-14 [[File Hierarchy]]
 
 
-## Resources
+## External Resources
 
 This is a list of important resources that have a part to play in the design and development of GotoLinux.
 
