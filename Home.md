@@ -18,6 +18,7 @@
 
 ## Development Blog
 
+* 2012-12-17 [[The Opinionated Hierarchy]]
 * 2012-12-16 [[Rethinking the FHS]]
 * 2012-12-14 [[File Hierarchy]]
 
