@@ -25,7 +25,7 @@ It is our intent to document as much of the thought process that goes into desig
 * 2012-12-18 [[Closer Look at Programs]]
 * 2012-12-17 [[The Opinionated Hierarchy]]
 * 2012-12-16 [[Rethinking the FHS]]
-* 2012-12-14 [[File Hierarchy]]
+* 2012-12-14 [[First the File Hierarchy]]
 
 
 ## External Resources
