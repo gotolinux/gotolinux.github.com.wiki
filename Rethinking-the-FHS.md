@@ -1,6 +1,6 @@
 # Rethinking the FHS
 
-Lets reconsider the standard file hierarchy of system afresh by asking a few questions and making some derivative observations.
+Lets reconsider the standard file hierarchy system afresh by asking a few questions and making some derivative observations.
 
 1. Are programs really different than any other types of file(s)? Generally we think of programs being installed at the system level under `/usr` and shared by all users. Whereas most other files tend to be kept in `home`, belonging to a particular user. But anyone who has used a Linux system extensively and at a deep level knows that programs can and do get installed under a user's home directory. These programs, like other home files are essentially private to the user.
 
@@ -38,7 +38,7 @@ Taking these idea into consideration, I have began to rethink the file hierarchy
 
 In this layout, `Share` is available to everyone in the system, and has the same layout as each user's directory. `Media` and `Files` are separate for entertainment content, such a movies and music, as opposed to personal files. Programs, then, no longer reside in the root, but part of shared content, and users can have personal programs just as easily.
 
-A noticeable problem with this layout is that it prevents all the Variable and Temporary directories from mounting to a single mount point. one solution to this is to invert the design. Each sub-directory (e.g. `Files, `Programs`, etc.), could be moved to the root and each would have the same sub-directory structure of `Share` and `Users`. That is interesting because it largely reflects the root layout of the current FHS (less the esoteric names):
+A noticeable problem with this layout is that it prevents all the Variable and Temporary directories from mounting to a single mount point. one solution to this is to invert the design. Each sub-directory (e.g. `Files`, `Programs`, etc.), could be moved to the root and each would have the same sub-directory structure of `Share` and `Users`. That is interesting because it largely reflects the root layout of the current FHS (less the esoteric names):
 
 ```
   usr  -> Programs
