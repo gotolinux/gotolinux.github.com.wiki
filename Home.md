@@ -22,6 +22,7 @@
 
 It is our intent to document as much of the thought process that goes into designing and development GotoLinux as possible.
 
+* 2013-04-22 [[Refinements to the File System]]
 * 2012-12-20 [[Next Gen File Management]]
 * 2012-12-19 [[Nixing It Up]]
 * 2012-12-18 [[Closer Look at Programs]]
