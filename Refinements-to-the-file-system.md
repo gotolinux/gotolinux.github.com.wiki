@@ -6,7 +6,7 @@ The intention of the `Media` directory is to hold media files such as movies and
 
 ## No Depot
 
-The original intention of the `Depot` directory is to act as hold for unspecified common files. It seemed liked a good idea at first for every user to have such a location for unspecified personal files, but in retrospect it is probably not necessary. A user can have a sub-directory in Files to serve this purpose just as easily, as there is no real need to have a designated location for such files. 
+The original intention of the `Depot` directory is to act as hold for unspecified common files. It seemed liked a good idea at first for every user to have such a location for unspecified personal files, but in retrospect it is probably not necessary. A user can have a sub-directory in Files to serve this purpose just as easily, as there is no real need to have a designated location for such files. Common files can instead reside in `Files/Share`. However we might wish to consider where to keep specific shared files such as fonts. Is `Files/Share/Fonts` the appropriate place? Or should there be a distinction between the location of such specific files and unspecified files? It seems this is the reason for previously discussed `Media` directory after all. Where GoboLinux has Files and Depot, GotoLinux has Media and Files --albeit we will likely rename Media in the final layout.
 
 ## Implicit Users and Groups
 
@@ -36,7 +36,7 @@ When taking these into consideration the most organizational approach would be t
 
 Of course most of these do not really require any directories. The home directories assigned to them are either non-existent or point to a logging directory within `var`. So this respect it may not be of any significant value to make such a strict division in any case.
 
-If we are able to identify which directories are which, for example, by sorting order or color coding in a command line listing then it is really not such a bother. The simplicity of a single layer outweighs the benefits of strict divisions.
+If we are able to identify which directories are which, for example, by sorting order or color coding in a command line listing then it is really not such a bother. In that case the simplicity of a single layer outweighs the benefits of strict divisions.
 
 
 
