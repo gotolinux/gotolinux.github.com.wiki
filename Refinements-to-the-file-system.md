@@ -6,7 +6,7 @@ The intention of the `Media` directory is to hold media files such as movies and
 
 ## No Depot
 
-The original intention of the `Depot` directory is to act as hold for *unsorted* files --files that the system administrator has no to specific place for or just odd files that are not intended to be kept long. It seems liked a good idea at first for every user to have such a location, but in retrospect it is probably not necessary. A user can have a sub-directory in Files to serve this purpose just as easily, as there is no real need to have a designated location for such files. 
+The original intention of the `Depot` directory is to act as hold for unspecified common files. It seemed liked a good idea at first for every user to have such a location for unspecified personal files, but in retrospect it is probably not necessary. A user can have a sub-directory in Files to serve this purpose just as easily, as there is no real need to have a designated location for such files. 
 
 ## Implicit Users and Groups
 
