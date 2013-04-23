@@ -28,13 +28,13 @@ One important aspect of file hierarchy design that this doesn't take into accoun
 ```
   /Partitions/
     SSD/
-      Media/
       Programs/
       System/
     HDD/
       Depot/
       Desktop/
       Files/
+      Media/
       Settings/
       Variable/
     RAM/
@@ -47,7 +47,7 @@ Then the root directories a simply symbolic links to the physical locations:
   /Depot     ->  /Partitions/HDD/Depot
   /Desktop   ->  /Partitions/HDD/Desktop
   /Files     ->  /Partitions/HDD/Files
-  /Media     ->  /Partitions/SSD/Media
+  /Media     ->  /Partitions/HDD/Media
   /Programs  ->  /Partitions/SSD/Programs
   /Settings  ->  /Partitions/HDD/Settings
   /System    ->  /Partitions/SSD/System
