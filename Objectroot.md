@@ -1,6 +1,6 @@
 # Objectroot
 
-2013-04-30
+**2013-04-30** [Draft]
 
 ## Where We Are At
 
@@ -87,8 +87,6 @@ A more pressing difficulty arises however when we consider how some of our other
 
 It is questionable as to whether Data and Settings can really be independent of the host, but it is at least imaginable.
 
-## Where Does That Leave Us
-
 Exploring the idea of user-over-host has raised an important question that actually effects objectroot's design as well --a question that would not have been so readily apparent had we not undertaken the examination. As it turns out, objectroot suffers the same difficulty of directories being host dependent. To make this clear lets take the stark example a of dual booting system of Windows and Linux. We will simplify things a bit just so the directory listings don't run off the page, but it makes no difference to the outcome.
 
     hosts/
@@ -127,7 +125,10 @@ Now we can't exactly just point the user's word program to `/vendors/microsoft.o
           word    -> /hosts/self/programs/word
           firefox -> /hosts/self/programs/firefox
 
-Now when if the user is running Linux is that Programs still contains a reference to the word program, but it is a dead link so it can't do anything. We use `hosts/self` to act as a reference to whatever the current host is. Note this can't be a normal file system link. Rather it has to be some kind of pseudo entry akin to `proc` and `dev` in Linux so that it can be dynamically adjusted; for instance, if running a host instance via VMWare.
+Now when if the user is running Linux is that Programs still contains a reference to the word program, but it is a dead link so it can't do anything. We use `hosts/self` to act as a reference to whatever the current host is. Note this can't be a normal file system link. Rather it has to be some kind of pseudo object akin to `proc` and `dev` in Linux so that it can be dynamically adjusted; for instance, if running a host instance via VMWare.
 
-Okay, so we basically solved our problem. But in the end it is still rather unsatisfying and we've made some large assumptions. We assumed that all the operating systems support symlinks, we've assumed they all can share the same file system, and I am sure there are other issues we've overlooked. What becomes clear, is that while objetroot makes sense conceptually, in practice it really only works well between multiple hosts of, more or less, the same operating system, ideally each host being identical --at which point, what was the point?
+Okay, so we basically solved our problem. But in the end it is still rather unsatisfying and we've made some large assumptions. We assumed that all the operating systems support symlinks, we've assumed they all can share the same file system, and there are probably a few other issues we've overlooked. What becomes clear, is that while objectroot makes sense conceptually, in practice it's not so easy. It works well between multiple hosts of more or less the same operating system, ideally each host being identical. But at that point, what was the point? However, I think its overall concept still holds a great deal of potential.
 
+## The Take Away
+
+The primary idea to take a way from this consideration of objectroot, is that the user (and by extension user groups) are paramount. Users should come first, not operating systems. What we have today is primarily an artifact of history. It use to be that a computer had one operating system and one operating system only. In addition, it was very expensive, so it only made sense to have multiple users share it. Hence the host naturally took precedence over the user. Today these factors are no longer necessities. Computers can be cheap and they can run multiple operating systems, even simultaneously. The future designs of our computing systems need to adjust accordingly.
