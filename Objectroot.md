@@ -44,35 +44,75 @@ This also means that no user would ever have private installs of software. Rathe
 
 
 There is however a complication to this design. If an org has a compiled program then it will almost certainly have to be compiled against a specific host for reasons like architecture and compilation options, e.g. one host could be i386, while another is ARM, or Linux vs AROS. If a user switches to a different host, say via a reboot, then a different build of the software will likely be required. 
-In that case, does it really make sense to have software located outside of the a hosts hierarchy? It does make good sense in some cases, such as clusters where all the hosts are identical. Yet to handle things precisely, rather then simply segregating software builds by host names, they need to be segregated by relevant build parameters.
+In that case, does it really make sense to have software located outside of the a hosts hierarchy? It does make good sense in some cases, such as clusters where all the hosts are identical. But what about whoely different operating systems?
 
-Bringing it all together we have a new toplevel layout consisting of hosts, vendors, users and groups. As before, we could simply have these different entities at the toplevel. Or they could be subdivided to separate directories (i.e. the way objectroot does). I believe the question of which structure to use mostly depends on whether users should be allowed to also be groups and vice-versa and whether users and groups can also be vendors. While enticingly polymorphic and more reflective of reality, perhaps that makes things more complex then they need to be, and bit messier too. Consider having 100+ vendor directories in the root directory.
+To make this clear lets take the stark example of a dual booting system of Windows and Linux. We will simplify things a bit just so the directory listings don't run off the page, but it makes no difference to the outcome.
+
+    hosts/
+      Windows/
+      Linux/
+    org/
+      microsoft.com/
+        word.exe
+      mozilla.org/
+        firefox
+    users/
+      johndoe/
+        cmd/
+          word    -> ?
+          firefox -> ?
+
+Now, despite what objectroot's official documentation says, we can't exactly just point the user's word program to `/org/microsoft.org/word.exe`. If the user logs into the Linux host then he would have a link to an executable that at the very least would fail, and at worse cause a really ugly crash. The fact is, Word is not a Linux program! To correct this, we would have to route the link indirectly via the host.
+
+    hosts/
+      self -> Linux
+      Windows/
+        bin/
+          word -> /org/microsoft.com/word.exe
+          firefox -> /org/mozilla.org/firefox
+      Linux/
+        bin/
+          firefox -> /org/mozilla.org/firefox
+    vendors/
+      microsoft.com/
+        word.exe
+      mozilla.org/
+        firefox
+    users/
+      johndoe/
+        org/
+          word    -> /hosts/self/bin/word
+          firefox -> /hosts/self/bin/firefox
+
+Now if the user is running Linux, `bin` still contains a reference to the word program, but it is a dead link so it can't do anything. We use `hosts/self` to act as a reference to whatever the current host is. Note this can't be a normal file system link. Rather it has to be some kind of pseudo object akin to `proc` and `dev` entries in Linux so that it can be dynamically adjusted; for instance, if running a host instance via VMWare.
+
+Okay, so we basically solved our problem. But in the end it is still rather unsatisfying and we've made some large assumptions. We assumed that all the operating systems support symlinks, we've assumed they all can share the same file system, and there are probably a few other issues we've overlooked. What becomes clear, is that while objectroot makes sense conceptually, in practice it's not so easy. It works well between multiple hosts of more or less the same operating system, ideally each host being identical. But at that point, what was the point? However, I think its overall concept still holds a great deal of potential.
 
 ## Taking a Step Back
 
-But lets take a step back for a moment and ask ourselves if these divisions really makes the most practical sense. Are we making things more complicated than needed? Is there perhaps a simpler way? The classic approach used to this very day is to think in terms of the host first, under which one finds installed software and designated users and groups. It is rare to see things like shared `usr`, which only occur in very special circumstances.
+Lets take a step back for a moment and ask ourselves if these divisions really makes the most practical sense. Are we making things more complicated than need be? Is there perhaps a simpler way? The classic approach used to this very day is to think in terms of the host first, under which one finds installed software and users. It is rare to see things like shared `usr`, which only occurs in very special circumstances.
 
-But how do we address objectroot's point of multiple OSs per host and per user? Might we instead turn the whole design on its head and thus say what is primary is not the host, but rather the user? Lets consider that. Lets make the user primary and under the users directory we can find a variety of hosts, and under each host vendors with software. We would end up with something like:
+But how do we address objectroot's point of multiple OSs per machine and user? Well, might we instead turn the whole design on its head and thus say what is primary is not the host, but rather the user? Lets consider that. Lets make the user primary and under the users directory we can find a variety of hosts, and under each host we can find vendors with software. We would end up with something like this:
 
     user1/
       Hosts/
         host1/
-          Programs/
+          Software/
             vendor1/
             ...
         host2/
-          Programs/
+          Software/
             vendor1/
               ...
     user2/
       ...
 
-In some ways this makes perfect sense. After all, isn't which operating system to use a personal choice?
-On the other hand, the most obvious downside is that each user will have duplicate hosts and software installs. And I mean crazily so because there will be at least one operating system installed for each user! But it's not quite that problematic because we can bring in groups to which different users can belong and thus have access to a share set of hosts. After that the only redundancy is in the software installs for each host --something we are already quite used too.
+In some ways this makes perfect sense. After all, isn't the operating system to use a personal choice?
+On the other hand, each user will very likely have duplicate hosts and software installs. And I mean crazily so because there will be at least one operating system installed for each user! But it's not quite that problematic because we can bring in groups to which different users can belong and thus have access to a share set of hosts. After that the only redundancy is in the software installs for each host (something we are already quite used too).
 
-Another difficult aspect of supporting something like this, which I will only mention in passing, is that it would require a user to login before the operating system is booted. That would require either some BIOS hackery or at least a mini boot host that can pass off complete control to another host.
+Another difficulty of supporting this, which for now I will only mention in passing, is that it would require a user to login before the operating system is booted. That would require either some BIOS hackery or at least a mini boot host that can pass off complete control to another host.
 
-A more pressing difficulty arises however when we consider how some of our other directories fit into this design. For instance, where does `Library` go? Remember Library is primarily an index of Programs content. Would is go under user or under host? It would seem that, in so far as any directory might contain links to a specific host, it would have to be located in that hosts directory. That fact rather forces our hand and we get something like:
+A more pressing difficulty arises however when we consider how some of our other directories fit into this design. For instance, where does `Library` go? Remember Library is primarily an index of Programs content. Would it go under user or under host? It would seem that, in so far as any directory might contain links to a specific host, it would have to be located in that hosts directory. That fact rather forces our hand and we get something like:
 
     user1/
       Data
@@ -83,52 +123,26 @@ A more pressing difficulty arises however when we consider how some of our other
           Library
           Programs/
             vendor1/
-      Settings
+              ...
+          Settings
 
-It is questionable as to whether Data and Settings can really be independent of the host, but it is at least imaginable.
+It is questionable as to whether Data can really be independent of the host, but it is at least imaginable. To play it safe it would probably be wise to link `/user1/Hosts/host1/Data` -> `/user1/Data` if it is possible. The same could be done with Files.
 
-Exploring the idea of user-over-host has raised an important question that actually effects objectroot's design as well --a question that would not have been so readily apparent had we not undertaken the examination. As it turns out, objectroot suffers the same difficulty of directories being host dependent. To make this clear lets take the stark example a of dual booting system of Windows and Linux. We will simplify things a bit just so the directory listings don't run off the page, but it makes no difference to the outcome.
+We could go one one step further toward objectroot in our design by moving the Programs directory out of the host. This would bring back the compile-host dependency issue we mention above. However we already know one way to mitigate the issue. Furthermore, we could adopt a scheme similar to the [Nix](http://nixos.org/nix/) package manager which would allow software to be truly host independent.
 
-    hosts/
-      Windows/
-      Linux/
-    vendors/
-      microsoft.com/
-        word.exe
-      mozilla.org/
-        firefox
-    users/
-      johndoe/
-        Programs/
-          word    -> ?
-          firefox -> ?
-
-Now we can't exactly just point the user's word program to `/vendors/microsoft.org/word.exe`. If the user logs into the Linux host then he would have a link to an executable that at the very least would fail, and at worse cause a really ugly crash. The fact is, Word is not a Linux program! To correct this, we would have to route the link indirectly via the host.
-
-    hosts/
-      self -> Linux
-      Windows/
-        Programs/
-          word -> /vendors/microsoft.com/word.exe
-          firefox -> /vendors/mozilla.org/firefox
-      Linux/
-        Programs/
-          firefox -> /vendors/mozilla.org/firefox
-    vendors/
-      microsoft.com/
-        word.exe
-      mozilla.org/
-        firefox
-    users/
-      johndoe/
-        Programs/
-          word    -> /hosts/self/programs/word
-          firefox -> /hosts/self/programs/firefox
-
-Now when if the user is running Linux is that Programs still contains a reference to the word program, but it is a dead link so it can't do anything. We use `hosts/self` to act as a reference to whatever the current host is. Note this can't be a normal file system link. Rather it has to be some kind of pseudo object akin to `proc` and `dev` in Linux so that it can be dynamically adjusted; for instance, if running a host instance via VMWare.
-
-Okay, so we basically solved our problem. But in the end it is still rather unsatisfying and we've made some large assumptions. We assumed that all the operating systems support symlinks, we've assumed they all can share the same file system, and there are probably a few other issues we've overlooked. What becomes clear, is that while objectroot makes sense conceptually, in practice it's not so easy. It works well between multiple hosts of more or less the same operating system, ideally each host being identical. But at that point, what was the point? However, I think its overall concept still holds a great deal of potential.
+    user1/
+      Data
+      Files
+      Hosts/
+        host1/
+          Desktop
+          Library
+          Settings
+      Programs/
+        vendor1/
+          ...
 
 ## The Take Away
 
-The primary idea to take a way from this consideration of objectroot, is that the user (and by extension user groups) are paramount. Users should come first, not operating systems. What we have today is primarily an artifact of history. It use to be that a computer had one operating system and one operating system only. In addition, it was very expensive, so it only made sense to have multiple users share it. Hence the host naturally took precedence over the user. Today these factors are no longer necessities. Computers can be cheap and they can run multiple operating systems, even simultaneously. The future designs of our computing systems need to adjust accordingly.
+The primary idea to take a way from this consideration of objectroot, is that the user, and by extension user groups, are paramount. Users should come first, not operating systems. What we have today is primarily an artifact of history. Once upon a time, a computer had one operating system and one operating system only. In addition, it was very expensive, so it only made sense to have multiple users share it. Consequently, the host naturally took precedence over the user. Today these factors are no longer necessities. Computers can be cheap and they can run multiple operating systems, even simultaneously. The future designs of our computing systems need to adjust accordingly.
+
