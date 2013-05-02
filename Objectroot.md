@@ -4,7 +4,7 @@
 
 ## Where We Are At
 
-After considerable deliberation a fairly clear file hierarchy had take shape. The root level would simply be composed of a collection of user/groups and `system`, all of which were essentially the same.
+After considerable deliberation a fairly clear file hierarchy had taken shape. The root level would simply be composed of a collection of user/groups and the single `system` directory, all of which were essentially the same.
 
     User1/
       Data
