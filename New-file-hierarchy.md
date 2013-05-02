@@ -22,14 +22,20 @@ In this root directory we have two user directories, `tom` and `mary`, and one u
 A user directory
 
     /tom/
-      data/
-      files/
+      data
+      files
       hosts/
-        debian/
-          library/
-            api/
-            fonts/
-          settings/
+        debian
       software/
         apache.org/
-          apache2/
+          apache2
+
+The common group
+
+  common/
+    hosts/
+      goto/
+        library/
+          api/
+          fonts/
+        settings/
