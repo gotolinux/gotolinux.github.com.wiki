@@ -22,17 +22,30 @@ Where `Data` is similar to `var`, `Files` to `home` and Settings to `etc`. The `
 
 Then two days ago I came across [objectroot](http://objectroot.org). This well considered alternate file hierarchy raises some new questions and perspectives that need to be considered for any modern operating system. 
 
-In particular it raises the point that a single computer doesn't have to run just one operating system. It can dual boot, run multiple operating systems virtually or network with a cluster of other systems. So then why should there only be one `System` on disk, what objectroot calls *hosts*? Good question.
+In particular it raises the point that a single computer doesn't have to run just one operating system. It can dual boot, run multiple operating systems virtually or network with a cluster of other systems. So then should there only be one `System`, what objectroot calls *hosts*? Good question.
 
 Likewise, objectroot envisions the separation of vendors, which it calls *org*, independent of hosts. While I think that the org layout is its weakest case, for reasons I will explain in a moment, it nonetheless is a valuable consideration.
 
-Injecting objectroot concepts into the designs as so far conceived we immediately run into a the issue of compiled program host support. That is to say, if User1 has a personal program installed in there Programs directory then it will likely have to be compiled against the host in use. If the user switches to a different host, say via a reboot or via a virtual machine then a different build of the software may be required. It is in this respect that I do not think objectroot takes careful enough account.
+Injecting objectroot concepts into out own designs immediately presents into a the issue of compiled program host support. That is to say, if user1 has a personal program installed in there Programs directory then it will likely have to be compiled against the host in use. If the user switches to a different host, say via a reboot or via a virtual machine then a different build of the software may be required. It is in this respect that I do not think objectroot takes careful enough account.
 
-For objectroot, no user would have personal software, rather all software is stored under a `org`/*publisher*/ directory. Personal access comes only via links to this location, rather then via the common user-group directory which gives access to all users.
+For objectroot, no user would have personal software, rather all software is stored under a `org/*publisher*/` directory. Personal access comes only via links to this location, rather then via the common user-group directory which gives access to all users.
+
+    hosts/
+      host1
+      host2
+    org/
+      org1
+        ... programs go here ...
+      org2
+    users/
+      user1
+      user2
 
 But since programs still may require compilation on a per-host bases, for reasons like architecture (i386 vs ARM) and compilation options, then does it really make sense to have software located outside of the a hosts hierarchy? Well, it does make good sense in some cases, such as clusters where all the hosts are identical. Yet to handle things precisely, rather then simply segregating software builds by host names, they need to be segregated by all build parameters. As it so happens this has already been though out, at least in part, by the [Nix](http://nix.org) package manager.
 
 Bringing it all together we have a new toplevel layout consisting of hosts, vendors, users and groups. As before we could simply have these different entities at the toplevel, or they could be subdivides to separate directories. I believe the question of which structure to use mostly depends on whether users should be allowed to also be groups and vice-versa and whether users and groups can also be vendors. While enticingly polymorphic and more reflective of reality, perhaps that makes things more complex then they need to be, and bit messier too. Consider having 100+ vendor directories in the root directory.
+
+We must also ask how `Library` fits into this design. Since Library is intended to be an index of files, in particularly those under Programs, then it stands to reason that in this case Library must be a directory in each org. That works to an extent, but means Library can't be used to also index the contents of a users `Files` --a possibility in the original design. Nor can there a Library per-user that selects only certain software and not others. The only way around that would be an ugly hierarchy under the user directory of `Library/host1/`, `Library/host2/`, etc.
 
 ## Taking a Step Back
 
