@@ -1,4 +1,4 @@
-## Development Blog
+# Development Blog
 
 It is our intent to document as much of the thought process that goes into designing and development GotoLinux as possible. These blog posts are not meant to be definitive in any way. They are essentially a "thinking aloud" as part of an ongoing process to arrive that the most perfected design possible.
 
