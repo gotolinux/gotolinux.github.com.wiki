@@ -30,6 +30,8 @@ A user directory
         apache.org/
           apache2
 
+Some things to notice about Tom's user directory. First notice there is a installation of Debian under `hosts`. What lies under this directory is everything a typical Debian install would have, from `bin` to `usr`. Notice also that tom has a personal installation of .... software package. ...
+
 The common group
 
     common/
