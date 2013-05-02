@@ -16,7 +16,7 @@ After considerable deliberation a fairly clear file hierarchy had taken shape. T
     System/
       ... same as user ...
 
-Where `Data` is similar to `var`, `Files` to `home` and Settings to `etc`. The `Programs` directory contained software organized like the GoboLinux directory of the same name. In the case of a user it was personal software (like Rootless), for `System` software to be used by all. And `Library` is like `usr`, but contains mostly symlinks back to `Programs` and is broken into categorical directories with more human readable names like `Commands`, `Fonts`, `APIs`, etc. The `Desktop` directory is simply a place for the user to link into other directories or files for convenient access.
+Where `Data` is similar to `var`, `Files` to `home` and Settings to `etc`. The `Programs` directory contained software organized like the GoboLinux directory of the same name. In the case of a user it was personal software (like Rootless), for `System` software to be used by all. And `Library` is like `usr`, but contains mostly symlinks back to `Programs` and is broken into categorical directories with more human readable names like `Commands`, `Fonts`, `APIs`, etc. The `Desktop` directory is simply a place for the user to link into other directories or files for convenient access, whereas for `System`, it would be renamed to `Mount`.
 
 ## Along Comes Objectroot
 
