@@ -32,10 +32,10 @@ A user directory
 
 The common group
 
-  common/
-    hosts/
-      goto/
-        library/
-          api/
-          fonts/
-        settings/
+    common/
+      hosts/
+        goto/
+          library/
+            api/
+            fonts/
+          settings/
