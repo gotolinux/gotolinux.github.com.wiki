@@ -4,7 +4,7 @@ Below is a list of overall design goals. It you wish to learn more about how the
 
 ## Project Design Goals
 
-* **New File Hierarchy Standard** - GotoLinux has a file system layout largely based on GoboLinux and objectroot. GoboLinux pioneered a smart, progressive file layout standard that pushes past the outdated and entrenched FHS. Among others innovative design allows multiple versions of the same program to be installed without file conflicts. Objectroot has inspired modification to the design the promote users over operating systems and gives vendors and their software packages an independent footing.
+* [[New File Hierarchy]] - GotoLinux has a file system layout largely based on GoboLinux and objectroot. GoboLinux pioneered a smart, progressive file layout standard that pushes past the outdated and entrenched FHS. Among others innovative design allows multiple versions of the same program to be installed without file conflicts. Objectroot has inspired modification to the design the promote users over operating systems and gives vendors and their software packages an independent footing.
 
 * **Cryptographic Packaging** - Using the Nix package manager as inspiration, GotoLinux's packaging system will allow multiple versions and even multiple configurations of the same program to reside and even run on the same system at the same time.
 
