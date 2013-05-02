@@ -18,19 +18,7 @@
 
 * **Scriptable Window Manager** - While not available in the early versions, ultimately a window manager built on web technologies is planned.
 
-## Development Blog
-
-It is our intent to document as much of the thought process that goes into designing and development GotoLinux as possible.
-
-* 2013-04-28 [[Core Values]]
-* 2013-04-22 [[Refinements to the File System]]
-* 2012-12-20 [[Next Gen File Management]]
-* 2012-12-19 [[Nixing It Up]]
-* 2012-12-18 [[Closer Look at Programs]]
-* 2012-12-17 [[The Opinionated Hierarchy]]
-* 2012-12-16 [[Rethinking the FHS]]
-* 2012-12-14 [[First the File Hierarchy]]
-
+[[Development Blog]]
 
 ## External Resources
 
