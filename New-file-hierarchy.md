@@ -1,14 +1,24 @@
 # New File Hierarchy [Draft]
 
+## Overview
+
 GotoLinux's reorganizes the standard file hierarchy to bring the layout into modernity. It achieves this by focusing on three primary goals:
 
 1. Using modern semantics and subdivisions instead of relying on artifacts of a bygone era.
-2. Promoting users over operating systems.
-3. Giving vendors and software an independent footing.
+2. Giving vendors and software an independent footing.
+3. Promoting users over operating systems.
 
 We will explain these more thoroughly below.
 
-## Users First
+### Inspirations
+
+The design of Goto's file hierarchy derives predominately from GoboLinux and objectroot.
+
+## Software
+
+...
+
+### User-centric
 
 The root directory of Goto file hierarchy is quite different from the FHS and all other file system layouts. Rather then starting with divisions of the operating system, Goto starts with the first division that really matters --users and by extension user groups. If are system has but two users, lets name them Joe and Peter, then our root directory, in its simplest form might look like this:
 
@@ -19,7 +29,14 @@ The root directory of Goto file hierarchy is quite different from the FHS and al
 
 In this root directory we have two user directories, `tom` and `mary`, and one user group directory, `all`, which the omnipresent group shared by all users. Note the last entry, `machine`. This is not a user or a group, but a singular entry the hold contents relevant to the physical computer itself and it's fixed configuration, which include the core *Kickstart OS*, bootloader scripts and partition mount points.
 
-## Users
+One of the things that might first strike someone about the organization of software in the system is that can be installed in any number of places within the hierarchy --a user, group or host, each can have their own installs of software. Naturally one would think that this could lead to a great deal of redundancy and wasted disk usage. Indeed, imagine if a system had 100 users and each had their own install of Firefox. That would certainly be very wasteful!
+
+However, this is where Goto's philosophy of letting the computer do the work comes in. It should not be necessary for us to organize the file hierarchy in a non-user centric way just to accommodate a computers inability to optimize hard disk space with regards to redundant data. Instead we need to teach the computer to address this at a lower level. While it is only common sense for an administrator to install Firefox once in a shared group, it should not be a prerequisite for the resources of a system to be well utilized.
+
+
+## Directory Layout
+
+### Users
 
 User directories have a standard layout separating ...
 
@@ -31,7 +48,7 @@ User directories have a standard layout separating ...
 
 Notice that a user can have personal hosts as well as personal installations of software. 
 
-## Groups
+### Groups
 
 Groups are essentially the same as users, but rather then hold the resources of a single user, they are shared between multiple users.
 
@@ -41,19 +58,19 @@ Groups are essentially the same as users, but rather then hold the resources of 
       hosts/
       software/
 
-## Data
+### Data
 
 Data is a location for applications to save data. Such files can include settings, games scores, etc. 
 Its function is equivalent to traditional home dot files, XDG's `.config` and more generally as a
 per-user form of `var/`.
 
-## Files
+### Files
 
 Files are free space for users and administrators of groups to put any file they like organized in any fashion.
 
-## Hosts
+### Hosts
 
-Hosts embody *operating environments*. Essentially they are operating systems. The Kickstart OS first boots handling authentication of the user and allowing the user to select from the hosts available to them --either in thier own user directory or in a group to which they belong. 
+Hosts embody *operating environments*. Essentially they are operating systems. The Kickstart OS first boots handling authentication of the user and allowing the user to select from the hosts available to them --either in their own user directory or in a group to which they belong. 
 
       hosts/
         debian7/
