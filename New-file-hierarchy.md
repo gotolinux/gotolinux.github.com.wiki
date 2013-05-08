@@ -42,6 +42,7 @@ User directories have a standard layout separating personal files from applicati
       data/
       files/
       hosts/
+      library/
       software/
 
 Notice that a user can have personal hosts as well as personal installations of software. This is atypical for desktop systems, which are more likely to share hosts and software via a group.
@@ -52,6 +53,7 @@ Groups are essentially the same as users, but rather then hold the resources of 
       data/
       files/
       hosts/
+      library/
       software/
 
 It might seem odd that the organization of software in the system allows it to be installed in any number of places within the hierarchy --a user, group or host, each can have their own installs of software. Naturally one would think that this could lead to a great deal of redundancy and wasted disk usage. Indeed, imagine if a system had 100 users and each had their own install of Firefox. That would certainly be very wasteful!
@@ -71,6 +73,10 @@ per-user form of `var/`.
 
 Files are free space for users and administrators of groups to put any file they like organized in any fashion.
 
+### Library
+
+The library directory in an index of the software directory. It simple makes it possible to find resources with the software by category rather then by vendor and application name. For example, under `library/fonts` one would find links back to locations in `software/` creating a compilation of all available fonts. Likewise for other types of files. Of particular importance is he `api` directory, which in the traditional FHS is called `lib`.
+
 ### Hosts
 
 Hosts embody *operating environments*. Essentially they are operating systems. The Kickstart OS first boots handling authentication of the user and allowing the user to select from the hosts available to them --either in their own user directory or in a group to which they belong. 
@@ -81,15 +87,14 @@ Hosts embody *operating environments*. Essentially they are operating systems. T
             api/
             fonts/
             ...
-          settings/
+          services/
           software/
         debian7/
           bin/
           ...
           var/
 
-Notice is the example there is also an installation of Debian Wheezy. This is called a *foreign host* since it is not a standard Goto host. What lies under this directory is everything a typical Debian install would have, from `bin` to `var`. The only distinction from a traditional Debian install is that certain directories, such as `debian7/home/tom` may link back
-the to higher hierarchy, i.e. `/tom/files`.
+Notice is the example there is also an installation of Debian Wheezy. This is called a *foreign host* since it is not a standard Goto host. What lies under this directory is everything a typical Debian install would have, from `bin` to `var`. The only distinction from a traditional Debian install is that certain directories, such as `debian7/home/tom`, may link back the to higher hierarchy, e.g. `/tom/files`.
 
 Hosts can be utilized in one of four modes.
 
