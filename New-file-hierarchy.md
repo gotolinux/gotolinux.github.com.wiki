@@ -14,7 +14,7 @@ We will explain these more thoroughly below.
 
 The design of Goto's file hierarchy derives predominately from GoboLinux and objectroot.
 
-## Software
+### Software
 
 ...
 
