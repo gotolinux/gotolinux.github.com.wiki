@@ -69,10 +69,6 @@ Files are free space for users and administrators of groups to put any file they
 Hosts embody *operating environments*. Essentially they are operating systems. The Kickstart OS first boots handling authentication of the user and allowing the user to select from the hosts available to them --either in their own user directory or in a group to which they belong. 
 
       hosts/
-        debian7/
-          bin/
-          ...
-          var/
         goto/
           library/
             api/
@@ -80,8 +76,12 @@ Hosts embody *operating environments*. Essentially they are operating systems. T
             ...
           settings/
           software/
+        debian7/
+          bin/
+          ...
+          var/
 
-Notice is the example there is an installation of Debian Wheezy. What lies under this directory is everything a typical Debian install would have, from `bin` to `var`. The only distinction from a traditional Debian install is that certain directories, such as `debian7/home/tom` may link back
+Notice is the example there is also an installation of Debian Wheezy. This is called a *foreign host* since it is not a standard Goto host. What lies under this directory is everything a typical Debian install would have, from `bin` to `var`. The only distinction from a traditional Debian install is that certain directories, such as `debian7/home/tom` may link back
 the to higher hierarchy, i.e. `/tom/files`.
 
 Hosts can be utilized in one of four modes.
