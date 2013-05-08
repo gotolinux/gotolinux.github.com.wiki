@@ -41,9 +41,19 @@ Groups are essentially the same as users, but rather then hold the resources of 
       hosts/
       software/
 
+## Data
+
+Data is a location for applications to save data. Such files can include settings, games scores, etc. 
+Its function is equivalent to traditional home dot files, XDG's `.config` and more generally as a
+per-user form of `var/`.
+
+## Files
+
+Files are free space for users and administrators of groups to put any file they like organized in any fashion.
+
 ## Hosts
 
-Hosts embody *operating environments*. They are operating systems.
+Hosts embody *operating environments*. Essentially they are operating systems. The Kickstart OS first boots handling authentication of the user and allowing the user to select from the hosts available to them --either in thier own user directory or in a group to which they belong. 
 
       hosts/
         debian7/
@@ -60,3 +70,14 @@ Hosts embody *operating environments*. They are operating systems.
 
 Notice is the example there is an installation of Debian Wheezy. What lies under this directory is everything a typical Debian install would have, from `bin` to `var`. The only distinction from a traditional Debian install is that certain directories, such as `debian7/home/tom` may link back
 the to higher hierarchy, i.e. `/tom/files`.
+
+Hosts can be utilized in one of four modes.
+
+1. If the the host is Linux-based, as is the Kickstarter OS, then it can be hosted in a *chroot* environment. This is the simplest type of hosting and offers only basic safe-guards in limiting the users access to the rest of the system.
+
+2. An alternative for Linux-based systems is a *Linux container*. This a highly secure form of the chroot approach.
+
+3. The third alternative is the use of a virtual machine. This is recommended for non-Linux systems. The virtualization can be handled by VMware, VirtualBox, KVM, Xen, Qemu, etc.
+
+4. Lastly, the host can be *retro-booted* to take over the system. This is handled via a soft-reboot
+pre-configured to reboot into the host system. This approach has very little in the way of safe-guards since it allows the host to fully takeover the machine, but it also removes any intermediary system from slowing or interfering in its operation, which may be necessary in some cases.
