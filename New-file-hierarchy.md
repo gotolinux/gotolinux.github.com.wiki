@@ -12,33 +12,24 @@ We will explain these more thoroughly below.
 
 ### Inspirations
 
-The design of Goto's file hierarchy derives predominately from GoboLinux and objectroot.
+The design of Goto's file hierarchy derives predominately from GoboLinux, NixOS and objectroot.
 
-### Software
+### Software Independence
 
-...
+Software is stored is vendor repositories and compiled, when necessary, against host *configurations* rather then for specific hosts. This is allows hosts with the same configurations to share the same software.
 
 ### User-centric
 
-The root directory of Goto file hierarchy is quite different from the FHS and all other file system layouts. Rather then starting with divisions of the operating system, Goto starts with the first division that really matters --users and by extension user groups. If are system has but two users, lets name them Joe and Peter, then our root directory, in its simplest form might look like this:
+The root directory of Goto file hierarchy is quite different from the FHS and all other file system layouts. Rather then starting with divisions of the operating system, Goto starts with the first division that really matters --users and by extension user groups. If are system has but two users, lets name them Tom and Mary, then our root directory, in its simplest form might look like this:
 
     /all/
     /tom/
     /mary/
-    /machine/
+    /unit/
 
-In this root directory we have two user directories, `tom` and `mary`, and one user group directory, `all`, which the omnipresent group shared by all users. Note the last entry, `machine`. This is not a user or a group, but a singular entry the hold contents relevant to the physical computer itself and it's fixed configuration, which include the core *Kickstart OS*, bootloader scripts and partition mount points.
+In this root directory we have two user directories, `tom` and `mary`, and one user group directory, `all`, which the omnipresent group shared by all users. Note the last entry, `unit`. This is not a user or a group, but a singular entry the hold contents relevant to the physical computer itself and it's fixed configuration, which includes the core *Kickstart OS*, bootloader scripts and partition mount points.
 
-One of the things that might first strike someone about the organization of software in the system is that can be installed in any number of places within the hierarchy --a user, group or host, each can have their own installs of software. Naturally one would think that this could lead to a great deal of redundancy and wasted disk usage. Indeed, imagine if a system had 100 users and each had their own install of Firefox. That would certainly be very wasteful!
-
-However, this is where Goto's philosophy of letting the computer do the work comes in. It should not be necessary for us to organize the file hierarchy in a non-user centric way just to accommodate a computers inability to optimize hard disk space with regards to redundant data. Instead we need to teach the computer to address this at a lower level. While it is only common sense for an administrator to install Firefox once in a shared group, it should not be a prerequisite for the resources of a system to be well utilized.
-
-
-## Directory Layout
-
-### Users
-
-User directories have a standard layout separating ...
+User directories have a standard layout separating personal files from application specific data, available hosts and software.
 
     /tom/
       data/
@@ -46,9 +37,7 @@ User directories have a standard layout separating ...
       hosts/
       software/
 
-Notice that a user can have personal hosts as well as personal installations of software. 
-
-### Groups
+Notice that a user can have personal hosts as well as personal installations of software. This is atypical for desktop systems, which are more likely to share hosts and software via a group.
 
 Groups are essentially the same as users, but rather then hold the resources of a single user, they are shared between multiple users.
 
@@ -57,6 +46,13 @@ Groups are essentially the same as users, but rather then hold the resources of 
       files/
       hosts/
       software/
+
+It might seem odd that the organization of software in the system allows it to be installed in any number of places within the hierarchy --a user, group or host, each can have their own installs of software. Naturally one would think that this could lead to a great deal of redundancy and wasted disk usage. Indeed, imagine if a system had 100 users and each had their own install of Firefox. That would certainly be very wasteful!
+
+However, this is where Goto's philosophy of letting the computer do the work comes in. It should not be necessary for us to organize the file hierarchy in a non-user centric way just to accommodate a computers inability to optimize hard disk space with regards to redundant data. Instead we need to teach the computer to address this at a lower level. While it is only common sense for an administrator to install Firefox once in a shared group, it should not be a prerequisite for the resources of a system to be well utilized.
+
+
+## Directory Layout
 
 ### Data
 
