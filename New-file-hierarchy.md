@@ -12,7 +12,14 @@ We will explain these more thoroughly below.
 
 ### Inspirations
 
-The design of Goto's file hierarchy derives predominately from GoboLinux, NixOS and objectroot.
+The design of Goto's file hierarchy derives heavily from three other highly innovative operating system projects: GoboLinux, objectroot and NixOS. 
+
+From GoboLinux, Goto adopts the practice of clearly named directories and an extremely well organized tree, as well as it's approach to package management via the file system. What was not adopted from GoboLinux was capitalized directory names. While capitalized directory names can be pleasant on the eye, it is largely a matter of taste. As such it is really an unnecessary concern. A more optimal solution would be to have file browsers (including the `ls` command) to respect stylization settings which would automatically capitalize entries when viewing them. This approach should suffice, and in some cases work even better then depending on developers to "do the right thing". We should not here that this is possible b/c Goto treats the file system as if it were case insensitive, even though actual letter case are preserved under the hood.
+
+From objectroot Goto adopts an idempotent layout, allowing users, hosts and software to have a greater degree of independence. This makes the system much easier to manage. However Goto does not go quite so far as to to limit hosts and software to a single central disk repository. While it is compelling to have such a repository, it is actually less practical. Since software repositories may also be supplied via network resources, if there were only one possible location for software, it would be more difficult to pool these resources. By allowing for each user or group to have their own software repositories the system is already well equipped to handle such desperate sources.
+
+From NixOS Goto borrows configuration-based packages which allows software installs to reside in repositories independent of the hosts they are utilized by without compatibility issues. One of the issues with objectroot's current design is that it leaves itself open to the possibility of running software compiled for a different architecture then the running host. This will inevitably lead to errors and worse system crashes.
+
 
 ### Software Independence
 
