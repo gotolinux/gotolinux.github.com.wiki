@@ -2,10 +2,10 @@
 
 ## Overview
 
-GotoLinux's reorganizes the standard file hierarchy to bring the layout into modernity. It achieves this by focusing on three primary goals:
+GotoLinux reorganizes the standard file hierarchy to bring the layout into modernity. It achieves this by focusing on three primary goals:
 
 1. Using modern semantics and subdivisions instead of relying on artifacts of a bygone era.
-2. Giving vendors and software an independent footing.
+2. Allowing publishers and their software to be an independent presence footing.
 3. Promoting users over operating systems.
 
 We will explain these more thoroughly below.
@@ -32,9 +32,10 @@ The root directory of Goto file hierarchy is quite different from the FHS and al
     /all/
     /tom/
     /mary/
+    /goto/
     /unit/
 
-In this root directory we have two user directories, `tom` and `mary`, and one user group directory, `all`, which the omnipresent group shared by all users. Note the last entry, `unit`. This is not a user or a group, but a singular entry the hold contents relevant to the physical computer itself and it's fixed configuration, which includes the core *Kickstart OS*, bootloader scripts and partition mount points.
+In this root directory we have two user directories, `tom` and `mary`, and one user group directory, `all`, which is the omnipresent group shared by all users. The directories `unit` is not a user or a group, but a singular entry the hold contents relevant to the physical computer itself and it's fixed configuration, which includes the core *Kickstart OS*, bootloader scripts and partition mount points.
 
 User directories have a standard layout separating personal files from application specific data, available hosts and software.
 
