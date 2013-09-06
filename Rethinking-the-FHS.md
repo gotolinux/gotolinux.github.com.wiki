@@ -73,9 +73,16 @@ You may have also wondered about the partition for `/Kernel/Boot`. While not nec
 
 One detraction I have with this layout is that `/Files` straddles the fence between volatile and non-volatile. Clearly the contents are generally associated to the contents of `Programs` and they won't often change. But multiple programs may share these resources which is why they are separated. So most of the contents are non-volatile, yet `Compile` can be rather volatile as compilation of programs often creates many temporary files. So `Compile`, at least, should be moved, but we might instead opt to move the entire `Files` tree to `Data`.
 
-Clearly this are still some details here still to be worked out. I love what GoboLinux has done with the file hierarchy, but there's still improvements to be made.
+### Media vs Files
 
-## Take a Step Back
+The intention of the `Media` directory is to hold media files such as movies and music --files that are generally not personal but rather purchased content. It is a nice division to have in the organization of ones files but there are at least two problems with it. First, the name "media" isn't clear enough as it does not immediately convey the intent of its use. Second, it may be too arbitrary a division since there is no way to enforce the type of files the location contains. On the first count, a more suitable name might be `Content` or `Library`. On the second, we might just remove this directory altogether and just have `Files`.
+
+### No Depot
+
+The original intention of the `Depot` directory is to act as hold for unspecified common files. It seemed liked a good idea at first for every user to have such a location for unspecified personal files, but in retrospect it is probably not necessary. A user can have a sub-directory in Files to serve this purpose just as easily, as there is no real need to have a designated location for such files. Common files can instead reside in `Files/Share`. However we might wish to consider where to keep specific shared files such as fonts. Is `Files/Share/Fonts` the appropriate place? Or should there be a distinction between the location of such specific files and unspecified files? It seems this is the reason for previously discussed `Media` directory after all. Where GoboLinux has Files and Depot, GotoLinux has Media and Files --albeit we will likely rename Media in the final layout.
+
+
+## Taking a Step Back
 
 Now lets take a step back and reconsider the standard file hierarchy system (FHS) afresh by asking a few questions and making some derivative observations.
 
@@ -93,7 +100,6 @@ Taking these idea into consideration, we might reorganize our file hierarchy acc
     Variable/
     Temporary/
   /Share/
-    Depot/
     Desktop/
     Files/
     Media/
@@ -103,7 +109,6 @@ Taking these idea into consideration, we might reorganize our file hierarchy acc
     Temporary/
   /Users/
     foo/
-      Depot/
       Desktop/
       Files/
       Media/
@@ -150,7 +155,6 @@ Per the last blog post on rethinking the file hierarchy, we have come somewhat f
 ```
 
 And each of these, with the exception of System, has the same substructure of `Share` and `Users`. This is a great and innovative start. Let's now consider some additional aspects of what a good file hierarchy must entail.
-
 
 ### Partitioning
 
@@ -199,13 +203,11 @@ Under each of our root directories is a standard division between `Share` and `U
 
 `Groups`, like `Users` contains arbitrarily named paths, each representing some "walled-off" set of files. But these files do not belong to a specific user, but are intended to be shared by specific sets of users. A good use case for this are company files.
 
-
 ### System vs. User Variables
 
 One variance with the original GoboLinux hierarchy that our design seems to be at odds with is the location of `Variable` at root instead of under `System`. I think the missing consideration here is that `Variable` can hold both user saved data, such as game scores, and more ephemeral system related files such as logs. There are very different things and it is tempting to separate them. Indeed where under `Variable` will these system logs reside since currently its sub-directories are `Share` and `Users`. When it comes to things like system logs, it makes some sense for them to belong the administrators files. So under `Users/root` might be a good choice. But that may be too restrictive. 
 
 We might instead use a group location like `Groups/admin`, then any user who belongs to the `admin` group can access these system variables. Another possibility is to add a `System` location along side `Share`, `Users` and `Groups`, which gives a good specific location for variable system files to reside. Of course, this `System` location wouldn't make as much sense for locations like `Desktop` or `Media`, but it could be useful under `Programs` as a place for the Kernel image and other system start-up programs. This would be a clear place for `Systems/Boot` to link, for instance. I am not sure which is best. Or perhaps both approaches have a place. Something for further consideration.
-
 
 ### Desktop Shortcuts
 
@@ -225,49 +227,7 @@ We have a solution for this problem however in the form of Desktop shortcuts. In
 
 Links for the other locations (`Programs`, `Variable` and `Temporary`) could also be added, but they would probably only be of interest to power users.
 
------
-
-### Media vs Files
-
-The intention of the `Media` directory is to hold media files such as movies and music --files that are generally not personal but rather purchased content. It is a nice division to have in the organization of ones files but there are at least two problems with it. First, the name "media" isn't clear enough as it does not immediately convey the intent of its use. Second, it may be too arbitrary a division since there is no way to enforce the type of files the location contains. On the first count, a more suitable name might be `Content` or `Library`. On the second, we might just remove this directory altogether and just have `Files`.
-
-## No Depot
-
-The original intention of the `Depot` directory is to act as hold for unspecified common files. It seemed liked a good idea at first for every user to have such a location for unspecified personal files, but in retrospect it is probably not necessary. A user can have a sub-directory in Files to serve this purpose just as easily, as there is no real need to have a designated location for such files. Common files can instead reside in `Files/Share`. However we might wish to consider where to keep specific shared files such as fonts. Is `Files/Share/Fonts` the appropriate place? Or should there be a distinction between the location of such specific files and unspecified files? It seems this is the reason for previously discussed `Media` directory after all. Where GoboLinux has Files and Depot, GotoLinux has Media and Files --albeit we will likely rename Media in the final layout.
-
-## Implicit Users and Groups
-
-Another distinction made in our current file hierarchy is to divide users and groups into separate sub-directories. This is advantageous on account that is clearly divides users from groups, however it is a distinction that might not be strictly necessary. It probably not a good idea to name a group and a user the same regardless, and in a sense a group could be thought of as the administrators user account for that group. So instead of the sub-hierarchy with `Share`, `Users` and `Groups`, we would simply have the user and group directories together and `Share` would simply become another group to which all users automatically belong. 
-
-    Files/
-      Share/
-      joe/
-      pete/
-      ACMEinc/
-
-This would work just as well and save us a level of indirection. But on the downside, a modern Linux system tends to have many groups that are only relevant to system needs. Consider the list on a typical Ubuntu system:
-
-    daemon bin sys sync games man lp mail news uucp proxy www-data
-    backup list irc gnats nobody libuuid syslog klog hplip avahi-autoipd
-    gdm pulse saned messagebus polkituser avahi haldaemon chipcard
-    speech-dispatcher couchdb kernoops usbmux festival rtkit gmom
-    kdm lightdm colord whoopsie
-
-When taking these into consideration the most organizational approach would be to create a separate sub-directory, e.g. `Controls`, which would house directories of this special type of group.
-
-    Files/
-      Share/
-      Users/
-      Groups/
-      Controls/
-
-Of course most of these do not really require any directories. The home directories assigned to them are either non-existent or point to a logging directory within `var`. So this respect it may not be of any significant value to make such a strict division in any case.
-
-If we are able to identify which directories are which, for example, by sorting order or color coding in a command line listing then it is really not such a bother. In that case the simplicity of a single layer outweighs the benefits of strict divisions.
-
-# Closer Look at Programs
-
-**2012-12-18**
+## A Closer Look at Programs
 
 Thus far we in our design progression, `Programs` has a layout of:
 
@@ -337,3 +297,33 @@ At this point I am not sure which is the best approach, or if some hybrid of the
 
 We will have to revisit this question later to finalize the design. Perhaps further investigation in other areas will shine some light on this.
 
+
+## Implicit Users and Groups
+
+Another distinction made in our current file hierarchy is to divide users and groups into separate sub-directories. This is advantageous on account that is clearly divides users from groups, however it is a distinction that might not be strictly necessary. It probably not a good idea to name a group and a user the same regardless, and in a sense a group could be thought of as the administrators user account for that group. So instead of the sub-hierarchy with `Share`, `Users` and `Groups`, we would simply have the user and group directories together and `Share` would simply become another group to which all users automatically belong. 
+
+    Files/
+      Share/
+      joe/
+      pete/
+      ACMEinc/
+
+This would work just as well and save us a level of indirection. But on the downside, a modern Linux system tends to have many groups that are only relevant to system needs. Consider the list on a typical Ubuntu system:
+
+    daemon bin sys sync games man lp mail news uucp proxy www-data
+    backup list irc gnats nobody libuuid syslog klog hplip avahi-autoipd
+    gdm pulse saned messagebus polkituser avahi haldaemon chipcard
+    speech-dispatcher couchdb kernoops usbmux festival rtkit gmom
+    kdm lightdm colord whoopsie
+
+When taking these into consideration the most organizational approach would be to create a separate sub-directory, e.g. `Controls`, which would house directories of this special type of group.
+
+    Files/
+      Share/
+      Users/
+      Groups/
+      Controls/
+
+Of course most of these do not really require any directories. The home directories assigned to them are either non-existent or point to a logging directory within `var`. So this respect it may not be of any significant value to make such a strict division in any case.
+
+If we are able to identify which directories are which, for example, by sorting order or color coding in a command line listing then it is really not such a bother. In that case the simplicity of a single layer outweighs the benefits of strict divisions.
