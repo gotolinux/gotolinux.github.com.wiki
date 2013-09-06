@@ -46,25 +46,19 @@ User directories have a standard layout separating personal files from applicati
       files/
       hosts/
       library/
-      programs/
-
-    /tom/
-      dat/
-      desk/
-      os/
-      lib/
-      app/
+      software/
 
 Notice that a user can have personal hosts as well as personal installations of software. This is atypical for desktop systems, which are more likely to share hosts and software via a group.
 
 <b>TODO:</b> Which layout naming scheme is better?
 
     /tom/
-      data/        dat/       saves/     Saves/
-      files/       desk/      files/     Files/
-      hosts/       os/        hosts/     Hosts/
-      library/     lib/       libs/      Library/
-      programs/    app/       apps/      Programs/
+      files/       desk/     files/     Files/
+      hosts/       os/       hosts/     Hosts/
+      data/        dat/      saves/     Saves/
+      index/       idx/      index/     Index/
+      library/     lib/      libs/      Library/
+
 
 Groups are essentially the same as users, but rather then hold the resources of a single user, they are shared between multiple users.
 
@@ -94,11 +88,11 @@ Files are free space for users and administrators of groups to put any file they
 
 ### Library
 
-The library directory in an index of the software directory. It simple makes it possible to find resources with the software by category rather then by vendor and application name. For example, under `library/fonts` one would find links back to locations in `software/` creating a compilation of all available fonts. Likewise for other types of files. Of particular importance is he `api` directory, which in the traditional FHS is called `lib`.
+The library directory in an index of the software directory. It simply makes it possible to find resources with the software by category rather then by vendor and application name. For example, under `library/fonts` one would find links back to locations in `software/` creating a compilation of all available fonts. Likewise for other types of files. Of particular importance is he `api` directory, which in the traditional FHS is called `lib`.
 
 ### Hosts
 
-Hosts embody *operating environments*. Essentially they are operating systems. The Kickstart OS first boots handling authentication of the user and allowing the user to select from the hosts available to them --either in their own user directory or in a group to which they belong. 
+Hosts embody *operating environments*. Essentially they are operating systems. The Kickstart OS first boots handling authentication of the user and allowing the user to select from the (bootable) hosts available to them --either in their own user directory or in a group to which they belong. 
 
       hosts/
         goto/
@@ -112,6 +106,7 @@ Hosts embody *operating environments*. Essentially they are operating systems. T
           bin/
           ...
           var/
+        tincore-4.7.iso
 
 Notice is the example there is also an installation of Debian Wheezy. This is called a *foreign host* since it is not a standard Goto host. What lies under this directory is everything a typical Debian install would have, from `bin` to `var`. The only distinction from a traditional Debian install is that certain directories, such as `debian7/home/tom`, may link back the to higher hierarchy, e.g. `/tom/files`.
 
