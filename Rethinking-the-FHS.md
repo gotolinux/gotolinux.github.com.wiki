@@ -1,10 +1,10 @@
-# Rethinking the FHS
-
-# First Consideration of the File Hierarchy
+# Rethinking the FHS - Part 1
 
 **2012-12-14**
 
-GotoLinux is inheriting the basic layout of GoboLinux but I want to ensure that it fully fits the needs of times, and modify if necessary. This comes up because a modern system is more likely to have an SSD to serve up non-volatile files quickly, while still relying on a trusty HDD for long term volatile storage.
+## Where GoboLinux Left Off
+
+The initial design inspiration for GotoLinux file hierarchy is the basic layout of GoboLinux. So we will start there. The intent of this document is to review the design to ensure that it fully fits our design goals and the needs of the times, and modify as necessary. A good example of the later, modern system are more likely to have SSDs to serve up non-volatile files quickly, while still relying on an HDD for long term volatile storage. Systems like this need to be taken into account.
 
 The current GoboLinux file hierarchy is as follows:
 
@@ -75,17 +75,15 @@ One detraction I have with this layout is that `/Files` straddles the fence betw
 
 Clearly this are still some details here still to be worked out. I love what GoboLinux has done with the file hierarchy, but there's still improvements to be made.
 
------
+## Take a Step Back
 
-**2012-12-17**
-
-Lets reconsider the standard file hierarchy system afresh by asking a few questions and making some derivative observations.
+Now lets take a step back and reconsider the standard file hierarchy system (FHS) afresh by asking a few questions and making some derivative observations.
 
 1. Are programs really different than any other types of file(s)? Generally we think of programs being installed at the system level under `/usr` and shared by all users. Whereas most other files tend to be kept in `home`, belonging to a particular user. But anyone who has used a Linux system extensively and at a deep level knows that programs can and do get installed under a user's home directory. These programs, like other home files are essentially private to the user.
 
 2. Why are most media files private anyway? If you think about it, many files we keep in out home directories may just as well be shared with the rest of the users of the system. We don't often consider this because most home computers tend to have a single dominate user, or multiple users just share a single account. This occurs more often on corporate servers, but the in these case special methods of file sharing are generally employed via the network, such as FTP or SCM systems. Until recently these approaches even lacked standards with regard to the FHS, until `srv/` was finally introduced.
 
-Taking these idea into consideration, I have began to rethink the file hierarchy.
+Taking these idea into consideration, we might reorganize our file hierarchy accordingly:
 
 ```
   /System/
@@ -133,7 +131,7 @@ Another advantage is that it prevents end-users from "mucking-up" their home dir
 
 We may be on to something here. In the next post we will consider this layout in more detail to see if it meets the project's goals.
 
------
+## Opinionated Design
 
 I am not one to usually support opinionated designs. Too often the hit walls and then become hobbled. But in the case of the a file hierarchy system, there obviously has to be some order. Otherwise no program or user could reliably interact with one another.
 
@@ -229,7 +227,7 @@ Links for the other locations (`Programs`, `Variable` and `Temporary`) could als
 
 -----
 
-## Media vs Files
+### Media vs Files
 
 The intention of the `Media` directory is to hold media files such as movies and music --files that are generally not personal but rather purchased content. It is a nice division to have in the organization of ones files but there are at least two problems with it. First, the name "media" isn't clear enough as it does not immediately convey the intent of its use. Second, it may be too arbitrary a division since there is no way to enforce the type of files the location contains. On the first count, a more suitable name might be `Content` or `Library`. On the second, we might just remove this directory altogether and just have `Files`.
 
@@ -266,3 +264,76 @@ When taking these into consideration the most organizational approach would be t
 Of course most of these do not really require any directories. The home directories assigned to them are either non-existent or point to a logging directory within `var`. So this respect it may not be of any significant value to make such a strict division in any case.
 
 If we are able to identify which directories are which, for example, by sorting order or color coding in a command line listing then it is really not such a bother. In that case the simplicity of a single layer outweighs the benefits of strict divisions.
+
+# Closer Look at Programs
+
+**2012-12-18**
+
+Thus far we in our design progression, `Programs` has a layout of:
+
+```
+  /Programs/
+    Groups/
+    Share/
+    Users/
+```
+
+But what is further down? If we were to follow GoboLinux's design we would find `<Program>/<Version>` entries below these. But I want to take it a bit further to prevent any files from being scattered elsewhere that really belong somewhere under programs.
+
+One of the latest ideas GoboLinux was developing before development froze-up was `System/Aliens`. Many programming languages now have there own packaging system to facilitate ease of use. It is important that these system can be properly supported, so we too will introduce such a location, but under `Programs` instead of `System`.
+
+In addition, some programs control installation of their own plug-ins. To facilitate these we also need to add a location called `Plugins`.
+
+So Programs might actually look like this, noting that the `Standard` directory is the location of packages managed by the operating system itself.
+
+```
+    Programs/
+      Groups/
+        bobinc/
+          Alien/
+            LuaRocks/
+            RubyGems/
+          Standard/
+          Plugins/ 
+      Share/
+        Alien/
+          LuaRocks/
+          RubyGems/
+        Standard/
+        Plugins/ 
+      Users/
+        bob/
+          Alien/
+            LuaRocks/
+            RubyGems/
+          Standard/
+          Plugins/ 
+```
+
+However, this layout looks inconsistent with the layout of our root directory structure. If we were following the idea of types higher-up and groups and users at the bottom, then our layout would be inverted.
+
+```
+    Programs/
+      Aliens/
+        LuaRocks/
+          Groups/
+          Share/
+          Users/
+        RubyGems/
+          Groups/
+          Share/
+          Users/
+      Standard/
+        Groups/
+        Share/
+        Users/  
+      Plugins/ 
+        Groups/
+        Share/
+        Users/
+```
+
+At this point I am not sure which is the best approach, or if some hybrid of the two makes sense. I will point out that `Aliens` could be removed and just have it's sub-directories at the same level as `Standard` and `Plugins`. We will also have to consider how other programs will handle this layout. Can, for example, the Chrome web browser be configured to handle these per-user locations?
+
+We will have to revisit this question later to finalize the design. Perhaps further investigation in other areas will shine some light on this.
+
