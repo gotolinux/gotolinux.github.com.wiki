@@ -37,6 +37,8 @@ The root directory of Goto file hierarchy is quite different from the FHS and al
 
 In this root directory we have two user directories, `tom` and `mary`, and one user group directory, `all`, which is the omnipresent group shared by all users. The directories `unit` is not a user or a group, but a singular entry the hold contents relevant to the physical computer itself and it's fixed configuration, which includes the core *Kickstart OS*, bootloader scripts and partition mount points.
 
+<b>TODO</b>: Name `unit` as `self` instead?
+
 User directories have a standard layout separating personal files from application specific data, available hosts and software.
 
     /tom/
@@ -44,9 +46,25 @@ User directories have a standard layout separating personal files from applicati
       files/
       hosts/
       library/
-      software/
+      programs/
+
+    /tom/
+      dat/
+      desk/
+      os/
+      lib/
+      app/
 
 Notice that a user can have personal hosts as well as personal installations of software. This is atypical for desktop systems, which are more likely to share hosts and software via a group.
+
+<b>TODO:</b> Which layout naming scheme is better?
+
+    /tom/
+      data/        dat/       saves/     Saves/
+      files/       desk/      files/     Files/
+      hosts/       os/        hosts/     Hosts/
+      library/     lib/       libs/      Library/
+      programs/    app/       apps/      Programs/
 
 Groups are essentially the same as users, but rather then hold the resources of a single user, they are shared between multiple users.
 
