@@ -4,15 +4,15 @@
 
 GotoLinux reorganizes the standard file hierarchy to bring the layout into modernity. It achieves this by focusing on three primary goals:
 
-1. Using modern semantics and subdivisions instead of relying on artifacts of a bygone era.
-2. Allowing publishers and their software to be an independent presence footing.
-3. Promoting users over operating systems.
+1. Organize the file system using *modern* semantics instead of relying on artifacts of a bygone era.
+2. Give software publishers a first-order presence.
+3. Promote users over operating systems.
 
 We will explain these more thoroughly below.
 
 ### Inspirations
 
-The design of Goto's file hierarchy derives heavily from three other highly innovative operating system projects: GoboLinux, objectroot and NixOS. 
+The design of Goto's file hierarchy derives heavily from three other innovative operating system projects: GoboLinux, objectroot and NixOS. 
 
 From GoboLinux, Goto adopts the practice of clearly named directories and an extremely well organized tree, as well as it's approach to package management via the file system. What was not adopted from GoboLinux was capitalized directory names. While capitalized directory names can be pleasant on the eye, it is largely a matter of taste. As such it is really an unnecessary concern. A more optimal solution would be to have file browsers (including the `ls` command) to respect stylization settings which would automatically capitalize entries when viewing them. This approach should suffice, and in some cases work even better then depending on developers to "do the right thing". We should not here that this is possible b/c Goto treats the file system as if it were case insensitive, even though actual letter case are preserved under the hood.
 
@@ -27,49 +27,50 @@ Software is stored is vendor repositories and compiled, when necessary, against 
 
 ### User-centric
 
-The root directory of Goto file hierarchy is quite different from the FHS and all other file system layouts. Rather then starting with divisions of the operating system, Goto starts with the first division that really matters --users and by extension user groups. If are system has but two users, lets name them Tom and Mary, then our root directory, in its simplest form might look like this:
+The root directory of Goto file hierarchy is quite different from the FHS and all other file system layouts. Rather then starting with divisions of the operating system, Goto starts with the first division that really matters: users and by extension user groups. If are system has but two users, lets name them Tom and Mary, then our top-level directory, in its simplest form would look like this:
 
-    /all/
-    /tom/
-    /mary/
-    /goto/
-    /unit/
+    all/
+    unit/
+    mary/
+    tom/
 
-In this root directory we have two user directories, `tom` and `mary`, and one user group directory, `all`, which is the omnipresent group shared by all users. The directories `unit` is not a user or a group, but a singular entry the hold contents relevant to the physical computer itself and it's fixed configuration, which includes the core *Kickstart OS*, bootloader scripts and partition mount points.
+In this directory we have two user directories, `tom` and `mary`, and one user group directory, `all`, which is the omnipresent group shared by all users. The directory `unit` is not a user or a group, but a singular entry the hold contents relevant to the physical computer itself and it's fixed configuration, which includes the core *Kickstart OS*, bootloader scripts and partition mount points.
 
 <b>TODO</b>: Name `unit` as `self` instead?
 
 User directories have a standard layout separating personal files from application specific data, available hosts and software.
 
     /tom/
-      data/
-      files/
-      hosts/
+      account/
+        cache/
+        saves/  (or data/ ?)
+        hosts/
+        index/
+        software/
+        settings/
+      groups/
+      homepage/
       library/
-      software/
+      network/
 
 Notice that a user can have personal hosts as well as personal installations of software. This is atypical for desktop systems, which are more likely to share hosts and software via a group.
 
-<b>TODO:</b> Which layout naming scheme is better?
-
-    /tom/
-      files/       desk/     files/     Files/
-      hosts/       os/       hosts/     Hosts/
-      data/        dat/      saves/     Saves/
-      index/       idx/      index/     Index/
-      library/     lib/      libs/      Library/
-
-
-Groups are essentially the same as users, but rather then hold the resources of a single user, they are shared between multiple users.
+Groups are essentially the same as users, but rather then hold the resources of a single user, their content is shared between multiple users.
 
     /all/
-      data/
-      files/
-      hosts/
+      account/
+        cache/
+        data/
+        files/
+        hosts/
+        software/
+        settings/
       library/
-      software/
+      homepage/
+      library/
+      network/
 
-It might seem odd that the organization of software in the system allows it to be installed in any number of places within the hierarchy --a user, group or host, each can have their own installs of software. Naturally one would think that this could lead to a great deal of redundancy and wasted disk usage. Indeed, imagine if a system had 100 users and each had their own install of Firefox. That would certainly be very wasteful!
+It might seem odd that the organization of software in the system allows it to be installed in any number of places within the hierarchy --a user, group or a host, each can have their own installs of software. Naturally one would think that this could lead to a great deal of redundancy and wasted disk usage. Indeed, imagine if a system had 100 users and each had their own install of Firefox. That would certainly be very wasteful!
 
 However, this is where Goto's philosophy of letting the computer do the work comes in. It should not be necessary for us to organize the file hierarchy in a non-user centric way just to accommodate a computers inability to optimize hard disk space with regards to redundant data. Instead we need to teach the computer to address this at a lower level. While it is only common sense for an administrator to install Firefox once in a shared group, it should not be a prerequisite for the resources of a system to be well utilized.
 
