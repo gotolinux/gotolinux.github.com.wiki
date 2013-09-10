@@ -35,7 +35,7 @@ In this scenario, `usr` becomes the equivalent of Gobolinux's `Index` directory.
 
 The exception might be `org`, *if* it is possible to allow users to securely install software into a shared location and still finely control access rights. (Is it?)
 
-We might add a `grp` or `group` directory too, instead of having groups in `home`.
+<s>We might add a `grp` or `group` directory too, instead of having groups in `home`.</s>
 
 This hierarchy sits well with the current FHS, the addition of `sys`, `dev` and `proc` as well as `mnt` would not stand out in the least, and thus not require the GoboHide kernel patch.
 
