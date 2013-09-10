@@ -1,9 +1,13 @@
 # Two Possible Hierarchies
 
+<i>NOTE: I realize that `cache` is not really the right name for an alternate to `var`, will need to think of a better name. I wish we could keep var instead, but I'm not sure it is doable to configure every app that might want to put something there.</i>
+
+
 ## FHS++
 
 An approach that offers significant improvements over FHS without radically altering the basic structure and naming scheme.
 
+    /cmd
     /cache
     /ctrl
     /data
@@ -11,8 +15,10 @@ An approach that offers significant improvements over FHS without radically alte
     /org
     /tmp
     /usr
-    /etc -> /ctrl/all
-    /var -> /cache/all
+    /bin  -> /cmd/all
+    /sbin -> /cmd/root
+    /etc  -> /ctrl/all
+    /var  -> /cache/all
 
 In this scenario, `usr` becomes the equivalent of Gobolinux's `Index` directory. It is a unionfs of the directories in `org`. Where `org` is the location of programs subdivide into vendors. (The name `org` comes from [objectroot](http://objectroot.org), we are open to suggestions for a better one). The rest of the directories all have the same subdirectory breakdown, e.g.
 
