@@ -4,9 +4,11 @@
 
 GotoLinux reorganizes the standard Linux File Hierarchy System (FHS) to bring the layout into modernity. It achieves this by focusing on three primary goals:
 
-1. **User Centricity** - We intend to reorganize the file system to give users priority over their machines. The original FHS was designed by and for operating system engineers at time prior to consumer computing. Even as computers became house hold devices, the file remained predominantly a black box, like the engine of a car that the owner never sees. ...
-2. **Vendor Recognition** - Software vendors are given a ... 
-3. **Contemporary Semantics and Structure** - Organize the file system using contemporary semantics instead of relying on terse relics of a bygone era.
+**User Centricity** - We intend to reorganize the file system to give users priority over their machines. The original FHS was designed by and for operating system engineers at time prior to consumer computing. Even as computers became house hold devices, the file remained predominantly a black box, like the engine of a car that the owner never sees. ...
+
+**Vendor Recognition** - Software vendors are given a ... 
+
+**Contemporary Semantics and Structure** - Organize the file system using contemporary semantics instead of relying on terse relics of a bygone era.
 
 ## Inspirations
 
