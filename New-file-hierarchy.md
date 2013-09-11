@@ -21,7 +21,7 @@ From objectroot Goto adopts an idempotent layout, allowing users, hosts and soft
 
 From NixOS Goto borrows configuration-based packages which allows software installs to reside in repositories independent of the hosts they are utilized by without compatibility issues. One of the issues with objectroot's current design is that it leaves itself open to the possibility of running software compiled for a different architecture then the running host. This will inevitably lead to errors and worse system crashes.
 
-### Directory Layout
+## Directory Layout
 
 The root directory of Goto file hierarchy is quite different from the FHS and all other file system layouts. Rather then starting with divisions of the operating system, Goto starts with the first division that really matters: users and by extension user groups. If are system has but two users, lets name them Tom and Mary, then our top-level directory, in its simplest form would look like this:
 
@@ -67,8 +67,7 @@ It might seem odd that the organization of software in the system allows it to b
 
 However, this is where Goto's philosophy of letting the computer do the work comes in. It should not be necessary for us to organize the file hierarchy in a non-user centric way just to accommodate a computers inability to optimize hard disk space with regards to redundant data. Instead we need to teach the computer to address this at a lower level. While it is only common sense for an administrator to install Firefox once in a shared group, it should not be a prerequisite for the resources of a system to be well utilized.
 
-
-## Directory Layout
+## Directories
 
 ### Library
 
@@ -135,7 +134,7 @@ pre-configured to reboot into the host system. This approach has very little in 
 
 One of the objections that might immediately arise from the user-centric layout is the inability to partition user data from system files. But this objection actually belays one of the points of this new layout --in modern systems those lines are blurring! Nonetheless, it is still possible to partition the layout as needed. The trick to mount the root (i.e. `/`) to the partition that would traditionally mount `home`. Then mount `all` to the partition that would traditionally mount `usr`. And mount `unit`, which really should be on a separate partition anyway, as we would `boot`. As for mounting `tmp` locations to a RAM disk, in that case mount the `all` groups temporary path to the RAM disk and then symlink everyone else's temporary location to it.
 
-# Capitalized Directory Names
+### Capitalized Directory Names
 
 Capitalized directory names is becoming more common place.... Goto is no exception. But Goto will offer some flexibility (b/c if you are like me you prefer all one case). Our approach is to have file browsers (including the `ls` command) to respect stylization settings which would automatically style entries when viewing them. This approach should suffice, and in some cases work even better then depending on developers to always "do the right thing". Ultimately Goto should be able to treat the file system as if it were altogether case insensitive, even though actual letter case are preserved under the hood.
 
