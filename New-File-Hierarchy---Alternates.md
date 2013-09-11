@@ -2,18 +2,17 @@
 
 ## FHS++
 
-An approach that offers significant improvements over FHS without radically altering the basic structure and naming scheme. There are the directories that are new or have changed:
+An approach that offers significant improvements over FHS without radically altering the basic structure and naming scheme.
 
-    /cmd
-    /ctrl
     /data
     /home
     /org
     /tmp
     /usr
-    /bin  -> /cmd/all   (/usr/all/bin ?)
-    /sbin -> /cmd/root
-    /etc  -> /ctrl/all
+    /bin  -> /usr/all/bin
+    /sbin -> /usr/admin/bin
+    /etc  -> /data/all/etc
+    /var  -> /data/all/var
 
 In this scenario, `usr` becomes the equivalent of Gobolinux's `Links` and `Index` directories. It house symlinks to the files in `org`. Where `org` is the location of programs subdivide into vendors. (The name `org` comes from [objectroot](http://objectroot.org), perhaps it should be called `pkg`?). A unionfs is used over top of `/usr` when performing installs. The rest of the directories all have the same subdirectory breakdown, e.g.
 
