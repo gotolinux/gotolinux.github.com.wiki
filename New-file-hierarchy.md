@@ -62,6 +62,7 @@ Groups are essentially the same as users, but rather then hold the resources of 
       Homepage/
       Library/
       Network/
+      Public/
 
 It might seem odd that the organization of software in the system allows it to be installed in any number of places within the hierarchy --a user, group or a host, each can have their own installs of software. Naturally one would think that this could lead to a great deal of redundancy and wasted disk usage. Indeed, imagine if a system had 100 users and each had their own install of Firefox. That would certainly be very wasteful!
 
@@ -69,9 +70,20 @@ However, this is where Goto's philosophy of letting the computer do the work com
 
 ## Directories
 
+### Groups
+
+The Groups directory simply hold symlinks to user groups. Evey Groups directory has at least one entry pointing to `/all`.
+
+    Groups/
+      all -> /all
+
+### Homepage
+
+It's the Internet Age, so why doesn't everyone have a personal homepage? While optional, by placing files in this directory, starting with traditional `index.html` the system web server will automatically serve it up under account name.
+
 ### Library
 
-The library directory in an index of the software directory. It simply makes it possible to find resources with the software by category rather then by vendor and application name. For example, under `library/fonts` one would find links back to locations in `software/` creating a compilation of all available fonts. Likewise for other types of files. Of particular importance is he `api` directory, which in the traditional FHS is called `lib`.
+The library directory in an index of the Account/Apps software directory. It simply makes it possible to find resources within installed software by category rather then by vendor and application name. For example, under `Library/Fonts` one would find links back to locations in `Apps/`, thus creating a compilation of all available fonts. Likewise for other types of files.
 
 ### Network
 
@@ -83,15 +95,11 @@ The Apps directory hold software installations, there are organized into vendor 
 
 ### Account/Data
 
-Data is a location for applications to save data. Such files can include settings, games scores, etc. 
-Its function is equivalent to traditional home dot files, XDG's `.config` and more generally as a
-per-user form of `var/`.
-
-Data is for long term storage by applications to save information and should be organized by application name. For example a game might want to save a high scores.
+Data is for long term storage by applications to save information. For example a game might want to save a high scores. It is organized by application name. Its function is equivalent to XDG's DATA directory and serves much the same purpose as the traditional `var/` directory.
 
 ### Account/Index
 
-The Index directory acts as a GoboLinux Links
+The Index directory indexes the contents of Apps directory using symlinks. It is akin to the Library directory but rather then index files according to type, they are index according to standard install locations of the original FHS. This is how GotoLinux is able to remain compatible with legacy system. If you are familiar with GoboLinux, the Index directory is the same as Gobo's Links directory.
 
 ### Account/Setup
 
