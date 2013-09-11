@@ -1,6 +1,6 @@
 # Two Possible Hierarchies
 
-<i>NOTE: I realize that `cache` is not really the right name for an alternate to `var`, will need to think of a better name. I wish we could keep var instead, but I'm not sure it is doable to configure every app that might want to put something there.</i>
+<i>NOTE: Maybe `cache` is not really the right name for an alternate to `var`, as it means `tmp` in XDG standard. Will need to think of a better name. I wish we could keep var instead, but I'm not sure it is doable to configure every app that might want to put something there.</i>
 
 
 ## FHS++
