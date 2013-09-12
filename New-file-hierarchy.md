@@ -8,7 +8,10 @@ GotoLinux reorganizes the standard Linux File Hierarchy System (FHS) to bring th
 
 **Vendor Recognition** - Software vendors are given a ... 
 
-**Contemporary Semantics and Structure** - Organize the file system using contemporary semantics instead of relying on terse relics of a bygone era.
+**Contemporary Semantics** - Organize the file system using contemporary terms instead of relying on terse relics of a bygone era.
+
+**Logical Structure** -
+
 
 ## Inspirations
 
