@@ -52,7 +52,7 @@ User directories have a standard layout separating personal files from applicati
       Library/
       Network/
 
-Notice that a user can have personal hosts as well as personal installations of software. Those of you familiar with GoboLinux might recognize this as Rootless, which is what inspired this design. Of course software and hosts are more typically shared via a user-group, like `All`.
+Notice that a user can have personal installations of software. Those of you familiar with GoboLinux might recognize this as Rootless, which is what inspired this design. Of course software and hosts are more typically shared via a user-group, like `All`.
 
 Groups are essentially the same as users, but rather then hold the resources of a single user, their content is shared between multiple users.
 
