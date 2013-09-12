@@ -15,29 +15,31 @@ GotoLinux reorganizes the standard Linux File Hierarchy System (FHS) to bring th
 
 ## Inspirations
 
-The design of Goto's file hierarchy derives heavily from GoboLinux. GoboLinux is perhaps the first Linux distribution to ....
-From GoboLinux, Goto adopts the practice of clearly named directories and an extremely well organized tree, as well as it's approach to package management via the file system.
+[HEAVY DRAFT]
 
-GotoLinux also  draws inspiration from a variety of other innovative operating system projects such as [SmartOS](), [NixOS]() and [objectroot]().
+The design of Goto's file hierarchy derives heavily from [GoboLinux](). GoboLinux is perhaps the first Linux distribution to .... From GoboLinux, Goto adopts the practice of clearly named directories and an extremely well organized tree, as well as it's approach to package management via the file system. In addition the GoboLinux Rootless system inspired the design of per-user layout.
 
-From objectroot Goto adopts an idempotent layout, allowing users, hosts and software to have a greater degree of independence. This makes the system much easier to manage. However Goto does not go quite so far as to to limit hosts and software to a single central disk repository. While it is compelling to have such a repository, it is actually less practical. Since software repositories may also be supplied via network resources, if there were only one possible location for software, it would be more difficult to pool these resources. By allowing for each user or group to have their own software repositories the system is already well equipped to handle such desperate sources.
+GotoLinux also draws inspiration from [objectroot]() the idea of giving vendors a first-class footing in the structure of the package tree. It's idea of multiple hosts has also served as inspiration, combined with ideas from [SmartOS]() we gain the design of a dual boot system.
 
-From NixOS Goto borrows configuration-based packages which allows software installs to reside in repositories independent of the hosts they are utilized by without compatibility issues. One of the issues with objectroot's current design is that it leaves itself open to the possibility of running software compiled for a different architecture then the running host. This will inevitably lead to errors and worse system crashes.
+From objectroot Goto adopts an idempotent layout, allowing users, hosts and software to have a greater degree of independence. This makes the system much easier to manage. 
+
+From NixOS Goto borrows configuration-based packages which allows software installs to reside in repositories independent of the hosts they are utilized by without compatibility issues.
+
 
 ## Directory Layout
 
 The root directory of Goto file hierarchy is quite different from the FHS and all other file system layouts. Rather then starting with divisions of the operating system, Goto starts with the first division that really matters: users and by extension user groups. If are system has but two users, lets name them Tom and Mary, then our top-level directory, in its simplest form would look like this:
 
-    all/
-    mary/
-    tom/
-    unit/
+    All/
+    Mary/
+    Tom/
+    Unit/
 
-In this directory we have two user directories, `tom` and `mary`, and one user group directory, `all`, which is the omnipresent group shared by all users. The directory `unit` is not a user or a group, but a singular entry the hold contents relevant to the physical computer itself and it's fixed configuration, which includes the core *Kickstart OS*, bootloader scripts and partition mount points.
+In this directory we have two user directories, `Tom` and `Mary`, and one user group directory, `All`, which is the omnipresent group shared by all users. The directory `Unit` is not a user or a group, but a singular entry the holds content relevant to the physical computer itself and it's fixed configuration, which includes the core *Kickstart OS*, bootloader scripts and partition mount points.
 
 User directories have a standard layout separating personal files from application specific data, available hosts and software.
 
-    /tom/
+    /Tom/
       Account/
         Apps/
         Cache/
@@ -50,11 +52,11 @@ User directories have a standard layout separating personal files from applicati
       Library/
       Network/
 
-Notice that a user can have personal hosts as well as personal installations of software. Of course software and hosts are more likely to share hosts and software via a group.
+Notice that a user can have personal hosts as well as personal installations of software. Those of you familiar with GoboLinux might recognize this as Rootless, which is what inspired this design. Of course software and hosts are more typically shared via a user-group, like `All`.
 
 Groups are essentially the same as users, but rather then hold the resources of a single user, their content is shared between multiple users.
 
-    /all/
+    /All/
       Account/
         Apps/
         Cache/
@@ -67,9 +69,7 @@ Groups are essentially the same as users, but rather then hold the resources of 
       Network/
       Public/
 
-It might seem odd that the organization of software in the system allows it to be installed in any number of places within the hierarchy --a user, group or a host, each can have their own installs of software. Naturally one would think that this could lead to a great deal of redundancy and wasted disk usage. Indeed, imagine if a system had 100 users and each had their own install of Firefox. That would certainly be very wasteful!
-
-However, this is where Goto's philosophy of letting the computer do the work comes in. It should not be necessary for us to organize the file hierarchy in a non-user centric way just to accommodate a computers inability to optimize hard disk space with regards to redundant data. Instead we need to teach the computer to address this at a lower level. While it is only common sense for an administrator to install Firefox once in a shared group, it should not be a prerequisite for the resources of a system to be well utilized.
+It might seem odd that the organization of software in the system allows it to be installed in any number of places within the hierarchy --a user, group or even a host. Each can have their own installs of software. Naturally one would think that this could lead to a great deal of redundancy and wasted disk usage. Indeed, imagine if a system had 100 users and each had their own install of Firefox. That would certainly be very wasteful! However, this is where Goto's philosophy of letting the computer do the work comes in. It should not be necessary for us to organize the file hierarchy in a non-user centric way just to accommodate a computers inability to optimize hard disk space with regards to redundant data. Instead we need to teach the computer to address this at a lower level. While it is only common sense for an administrator to install Firefox once in a shared group, it should not be a prerequisite for the resources of a system to be well utilized.
 
 ## Directories
 
@@ -78,23 +78,29 @@ However, this is where Goto's philosophy of letting the computer do the work com
 The Groups directory simply hold symlinks to user groups. Evey Groups directory has at least one entry pointing to `/all`.
 
     Groups/
-      all -> /all
+      All -> /All
 
 ### Homepage
 
-It's the Internet Age, so why doesn't everyone have a personal homepage? While optional, by placing files in this directory, starting with traditional `index.html` the system web server will automatically serve it up under account name.
+It's the Internet Age, so why doesn't everyone have a personal homepage? While optional, by placing files in this directory, starting with traditional `index.html` the system web server will automatically serve it up under the users account name.
 
 ### Library
 
-The library directory in an index of the Account/Apps software directory. It simply makes it possible to find resources within installed software by category rather then by vendor and application name. For example, under `Library/Fonts` one would find links back to locations in `Apps/`, thus creating a compilation of all available fonts. Likewise for other types of files.
+The library directory in an index of the Account/Apps software directory. It simply makes it possible to find resources within installed software by category rather then by vendor and application name. For example, under `Library/Fonts` one would find links back to locations in `Apps/`, thus creating a compilation of all available fonts. Likewise for other types of files. In addition a users personal files can be index in Library as well, making one's own files easier to find.
 
 ### Network
 
-The Network directory contains links to other computers in your network.
+The Network directory contains links to other computers in a users network.
 
 ### Account/Apps
 
-The Apps directory hold software installations, there are organized into vendor subdirectories.
+The Apps directory holds software installations, there are organized into vendor subdirectories, then application name and finally application version.
+
+    Account/
+      Apps/
+        mozilla.org/
+          FireFox/
+            23.0.1/
 
 ### Account/Data
 
@@ -110,34 +116,31 @@ Setup used to store application configuration files. ts function is equivalent t
 
 ### Account/Hosts
 
-Hosts embody *operating environments*. Essentially they are operating systems. The Kickstart OS first boots handling authentication of the user and allowing the user to select from the (bootable) hosts available to them --either in their own user directory or in a group to which they belong. 
+Hosts embody *operating environments*. These are generally light-weight Docker based containers, but that can embody full alternate operating systems too. The Kickstart OS first boots handling authentication of the user and allowing the user to select from the the bootable hosts available to them --either in their own user directory or in a group to which they belong. 
 
       Hosts/
-        goto/
-          library/
-            api/
-            fonts/
-            ...
-          services/
-          software/
+        goto-science/
+          Serve/
+          Apps/
         debian7/
           bin/
           ...
-          var/
         tincore-4.7.iso
 
-Notice is the example there is also an installation of Debian Wheezy. This is called a *foreign host* since it is not a standard Goto host. What lies under this directory is everything a typical Debian install would have, from `bin` to `var`. The only distinction from a traditional Debian install is that certain directories, such as `debian7/home/tom`, may link back to the higher hierarchy, e.g. `/tom/files`.
+In the example we see the user has setup a light-weight environment for doing scientific work.
+He or she also has a full installation of Debian Wheezy. This is called a *foreign host* since it is not a standard Goto host. What lies under this directory is everything a typical Debian install would have, from `bin` to `var`. Lastly we see an ISO image of TinyCore linux, another foreign host, but this time given in a bundled iso format.
 
 Hosts can be utilized in one of four modes.
 
-1. If the the host is Linux-based, as is the Kickstarter OS, then it can be hosted in a *chroot* environment. This is the simplest type of hosting and offers only basic safe-guards in limiting the users access to the rest of the system.
+1. The recommended and most common approach is via a light-weight Linux container. This means running the system on top of the current GotoLinux ...
 
-2. An alternative for Linux-based systems is a *Linux container*. This a highly secure form of the chroot approach.
+2. Foreign hosts have to use a virtual machine. The virtualization can be handled by VMware, VirtualBox, KVM, Xen, Qemu, etc.
 
-3. The third alternative is the use of a virtual machine. This is recommended for non-Linux systems. The virtualization can be handled by VMware, VirtualBox, KVM, Xen, Qemu, etc.
+3. If the host is Linux-based, as is the Kickstarter OS, then it can be hosted in a *chroot* environment. This is the most simplistic type of hosting and offers only basic safe-guards in limiting the users access to the rest of the system.
 
 4. Lastly, the host can be *retro-booted* to take over the system. This is handled via a soft-reboot
-pre-configured to reboot into the host system. This approach has very little in the way of safe-guards since it allows the host to fully takeover the machine, but it also removes any intermediary system from slowing or interfering in its operation, which may be necessary in some cases.
+pre-configured to reboot into the host system. This approach has very little in the way of safe-guards since it allows the host to fully takeover the machine, but it also removes any intermediary system from slowing or interfering in its operation, which may be necessary in some rare cases.
+
 
 ## Considerations
 
