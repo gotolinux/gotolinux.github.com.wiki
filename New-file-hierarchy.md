@@ -4,9 +4,9 @@
 
 GotoLinux reorganizes the standard Linux File Hierarchy System (FHS) to bring the layout into modernity. It achieves this by focusing on three primary goals:
 
-**User Centricity** - We intend to reorganize the file system to give users priority over their machines. The original FHS was designed by and for operating system engineers at time prior to consumer computing. Even as computers became house hold devices, the file remained predominantly a black box, like the engine of a car that the owner never sees. ...
+**User Centricity** - We intend to reorganize the file system to give users priority over their machines. The original FHS was designed by and for operating system engineers at time prior to consumer computing. Even as computers have become house hold devices, the file systems has remained predominantly a black box, like the engine of a car that the owner never sees. But the file system should be a tool and an average user can take advantage. It should do more then just serve a the "home" directory to save and find (or often loose) office files.
 
-**Modernization** - The file system should be organized using contemporary terms instead of relying on terse relics of a bygone era and in structures that ... modern usage. For instance, it is no longer necessary to have a `bin` and a `/usr/bin` when systems can easily be repaired by booting a system from external media.
+**Modernization** - The file system should be organized using contemporary structures and terms instead of relying on terse relics of a bygone era. For instance, it is no longer necessary to have a `bin` and a `/usr/bin` when systems can easily be repaired by booting a rescue disk or USB stick. Nor should these locations be called "bin" any longer since they can hold any type of executable files, not just compile *binaries* --a dated term in itself.
 
 **Maximum Idempotence** -- ... Software is divided between vendors, thus giving vendors a first-class footing in the system. Software is further divided by package name and version, so multiple versions of the same application can be installed and used. And further, different configurations of the same version can also be installed.
 
@@ -114,7 +114,9 @@ Setup used to store application configuration files. ts function is equivalent t
 
 ### Account/Hosts
 
-Hosts embody *operating environments*. These are generally light-weight Docker based containers, but that can embody full alternate operating systems too. The Kickstart OS first boots handling authentication of the user and allowing the user to select from the the bootable hosts available to them --either in their own user directory or in a group to which they belong. 
+***IMPORTANT: Hosts are very much an experimental concept at this point and will not be a part of the initial system.***
+
+Hosts embody *operating environments*. There can come in a variety of forms including Docker files, Vagrant files, VMware images, mountable ISOs or simple directory. When the Kickstart OS first boots it handles authentication of the user and allows the user to select from the the bootable hosts available to them --either in their own user directory or in a group to which they belong. 
 
       Hosts/
         goto-science/
@@ -144,7 +146,7 @@ pre-configured to reboot into the host system. This approach has very little in 
 
 ### Partitioning
 
-One of the objections that might immediately arise from the user-centric layout is the inability to partition user data from system files. But this objection actually belays one of the points of this new layout --in modern systems those lines are blurring! Nonetheless, it is still possible to partition the layout as needed. The trick to mount the root (i.e. `/`) to the partition that would traditionally mount `home`. Then mount `all` to the partition that would traditionally mount `usr`. And mount `unit`, which really should be on a separate partition anyway, as we would `boot`. As for mounting `tmp` locations to a RAM disk, in that case mount the `all` groups temporary path to the RAM disk and then symlink everyone else's temporary location to it.
+One objection that might immediately arise from the user-centric layout is the inability to partition user files from system files. But this objection actually belays one of the points of this new layout --in modern systems those lines are blurring. Nonetheless, it is still possible to partition the layout as needed. The trick to mount the root (i.e. `/`) to the partition that would traditionally mount `home`. Then mount `all` to the partition that would traditionally mount `usr`. And mount `unit`, which really should be on a separate partition anyway, as we would `boot`. As for mounting `tmp` locations to a RAM disk, in that case mount the `all` groups temporary path to the RAM disk and then symlink everyone else's temporary location to it.
 
 ### Capitalized Directory Names
 
