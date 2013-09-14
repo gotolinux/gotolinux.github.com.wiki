@@ -6,20 +6,18 @@ GotoLinux reorganizes the standard Linux File Hierarchy System (FHS) to bring th
 
 **User Centricity** - We intend to reorganize the file system to give users priority over their machines. The original FHS was designed by and for operating system engineers at time prior to consumer computing. Even as computers became house hold devices, the file remained predominantly a black box, like the engine of a car that the owner never sees. ...
 
-**Vendor Recognition** - Software vendors are given a ... 
+**Modernization** - The file system should be organized using contemporary terms instead of relying on terse relics of a bygone era and in structures that ... modern usage. For instance, it is no longer necessary to have a `bin` and a `/usr/bin` when systems can easily be repaired by booting a system from external media.
 
-**Contemporary Semantics** - Organize the file system using contemporary terms instead of relying on terse relics of a bygone era.
-
-**Logical Structure** -
+**Maximum Idempotence** -- ... Software is divided between vendors, thus giving vendors a first-class footing in the system. Software is further divided by package name and version, so multiple versions of the same application can be installed and used. And further, different configurations of the same version can also be installed.
 
 
 ## Inspirations
 
 [HEAVY DRAFT]
 
-The design of Goto's file hierarchy derives heavily from [GoboLinux](). GoboLinux is perhaps the first Linux distribution to .... From GoboLinux, Goto adopts the practice of clearly named directories and an extremely well organized tree, as well as it's approach to package management via the file system. In addition the GoboLinux Rootless system inspired the design of per-user layout.
+The design of Goto's file hierarchy derives heavily from [GoboLinux](http://gobolinux.org). GoboLinux is perhaps the first Linux distribution to really challenge the status-quo. From GoboLinux, Goto adopts the practice of clearly named directories and an extremely well organized tree, as well as it's approach to package management via the file system. In addition the GoboLinux Rootless system inspired the design of per-user layout.
 
-GotoLinux also draws inspiration from [objectroot]() the idea of giving vendors a first-class footing in the structure of the package tree. It's idea of multiple hosts has also served as inspiration, combined with ideas from [SmartOS]() we gain the design of a dual boot system.
+GotoLinux also draws inspiration from [objectroot](). Objectroot gave us the idea of giving vendors a first-class footing in the structure of the package tree. It's idea of multiple hosts has also served as inspiration, combined with ideas from [SmartOS]() we gain the design of a master/slave boot system.
 
 From objectroot Goto adopts an idempotent layout, allowing users, hosts and software to have a greater degree of independence. This makes the system much easier to manage. 
 
