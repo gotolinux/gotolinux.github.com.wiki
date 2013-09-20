@@ -4,24 +4,20 @@
 
 GotoLinux reorganizes the standard Linux File Hierarchy System (FHS) to bring the layout into modernity. It achieves this by focusing on three primary goals:
 
-**User Centricity** - We intend to reorganize the file system to give users priority over their machines. The original FHS was designed by and for operating system engineers at time prior to consumer computing. Even as computers have become house hold devices, the file systems has remained predominantly a black box, like the engine of a car that the owner never sees. But the file system should be a tool and an average user can take advantage. It should do more then just serve a the "home" directory to save and find (or often loose) office files.
+**User Centricity** - We intend to reorganize the file system to give users priority over their machines. The original FHS was designed by and for operating system engineers at time prior to consumer computing. Even as computers have become house hold devices, the file systems has remained predominantly a black box, like the engine of a car that the owner never sees. But the file system should be a tool that the average user can take advantage. It should do more than serve as a "home" directory for saving and loading (or often loosing) application files.
 
-**Contemporary Design** - The file system should be organized using modern structures and semantics instead of relying on terse relics of a bygone era. For instance, it is no longer necessary to have separate `bin` and `/usr/bin` directories when systems can easily be repaired by booting a rescue image. Nor should these locations be called "bin" any longer since they can hold any type of executable file, not just compiled *binaries*, a dated term in itself.
+**Contemporary Design** - The file system should be organized using modern structures and semantics instead of relying on terse relics of a bygone era. For example, it is no longer necessary to have separate `bin` and `/usr/bin` directories when systems can easily be repaired by booting a rescue image. Nor should these locations be called "bin" any longer since they can hold any type of executable file, not just compiled *binaries*, a dated term in itself.
 
-**Maximum Idempotence** - Idempotent designs are those that prevent conflicts. So it is for Goto's software management. Software packages are divided between vendor directories, thus giving vendors a first-class footing in the system. Software packages are further divided by package name and version, so multiple versions of the same application can be installed and used. And even further, different configurations of the same version can also be installed if necessary.
+**Maximum Idempotence** - Idempotent designs are those that prevent conflicts. So it is for Goto's software management. Software packages are divided between vendor directories, thus giving vendors a first-class footing in the system. Software packages are further divided by package name and version, so multiple versions of the same application can be installed and used. Going even further, different configurations of the same package version can also be installed if necessary.
 
 
 ## Inspirations
 
-[HEAVY DRAFT]
-
 The design of Goto's file hierarchy derives heavily from [GoboLinux](http://gobolinux.org). GoboLinux is perhaps the first Linux distribution to really challenge the status-quo. From GoboLinux, Goto adopts the practice of clearly named directories and an extremely well organized tree, as well as it's approach to package management via the file system. In addition the GoboLinux Rootless system inspired the design of per-user layout.
 
-GotoLinux also draws inspiration from [objectroot](). Objectroot gave us the idea of giving vendors a first-class footing in the structure of the package tree. It's idea of multiple hosts has also served as inspiration, combined with ideas from [SmartOS]() we gain the design of a master/slave boot system.
+GotoLinux also draws inspiration from [objectroot](http://objectroot.org). Objectroot gave us the idea of giving vendors a first-class footing in the structure of the package tree. It's idea of multiple hosts has also served as inspiration, combined with ideas from [SmartOS]() we gain the design of a master/slave boot system. Objectroot also helped inspire user-centricity with it's idempotent layout between users, hosts and software organizations.
 
-From objectroot Goto adopts an idempotent layout, allowing users, hosts and software to have a greater degree of independence. This makes the system much easier to manage. 
-
-From NixOS Goto borrows configuration-based packages which allows software installs to reside in repositories independent of the hosts they are utilized by without compatibility issues.
+From [NixOS]() Goto borrows configuration-based packages which allows software installs to reside in repositories independent of the hosts they are utilized by without compatibility issues.
 
 
 ## Directory Layout
