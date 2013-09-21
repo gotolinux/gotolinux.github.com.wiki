@@ -36,10 +36,10 @@ User directories have a standard layout separating personal files from applicati
     /Tom/
       Account/
         Apps/
+          .Index/
         Cache/
         Data/
         Hosts/  (Optional ?)
-        Index/
         Setup/
       Groups/
       Homepage/
@@ -53,6 +53,7 @@ Groups are essentially the same as users, but rather then hold the resources of 
     /All/
       Account/
         Apps/
+          .Index/
         Cache/
         Data/
         Hosts/
@@ -96,13 +97,13 @@ The Apps directory holds software installations, there are organized into vendor
           FireFox/
             23.0.1/
 
+### Account/Apps/.Index
+
+The Index directory indexes the contents of Apps directory using symlinks. It is akin to the Library directory but rather then index files according to type, they are index according to standard install locations of the original FHS. This is how GotoLinux is able to remain compatible with legacy system. If you are familiar with GoboLinux, the Index directory is the same as Gobo's Links directory.
+
 ### Account/Data
 
 Data is for long term storage by applications to save information. For example a game might want to save a high scores. It is organized by application name. Its function is equivalent to XDG's DATA directory and serves much the same purpose as the traditional `var/` directory.
-
-### Account/Index
-
-The Index directory indexes the contents of Apps directory using symlinks. It is akin to the Library directory but rather then index files according to type, they are index according to standard install locations of the original FHS. This is how GotoLinux is able to remain compatible with legacy system. If you are familiar with GoboLinux, the Index directory is the same as Gobo's Links directory.
 
 ### Account/Setup
 
