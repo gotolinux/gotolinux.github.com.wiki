@@ -152,3 +152,17 @@ Capitalized directory names is becoming more common place.... Goto is no excepti
 ### Software Independence
 
 Software is stored is vendor repositories and compiled, if necessary, against host *configurations* rather then for specific hosts. This allows hosts with the same configurations to share the same software.
+
+### Comparison to GoboLinux
+
+The hierarchy borrows a great deal from GoboLinux. But it might not be apparent how this is so just by looking at it because directory names have changed and a bit of reorganization has taken place. So this chart should help explain the correlation.
+
+    Programs         -> Account/Apps
+    Files            -> Account/Data
+    System/Links     -> Account/Apps/.Index
+    System/Settings  -> Account/Setup
+    System/Variable  -> Account/Data
+
+A few notes about this transformation. First it is clear that the primary transformation is to move from a *system-oriented* design to *user-oriented* design. Second the `Files` directory was renamed to `Data`, but this change was already planned for GoboLinux 015, it was just never released. So this isn't really a difference, and we agree that `Data` is the better term. Renaming `Programs` to `Apps` is not something that would have been done just a few years ago, but the winds of change prevail over everything and the common term today is *App*, short for *Application*. You can thank Apple for popularizing this change in terminology. To go along with that shorter name, we renamed `Settings` to `Setup`. This is the one change that we wouldn't fault anyone for arguing with us over, it has only been change so the name is approximately the length of the rest of the directories. Silly, but aesthetic. Finally, Links was move into `Apps` and renamed to `.Index`. The name change was again something that was planned for GoboLinux 015, although it was intended to be used a with a special "ViewFS" system. We go along with the name change, but at least for now stick with the `Links` utility. It has been moved to `Apps` becuase all it's links come from there. By moving it into `Apps` the links can be relative.
+
+
