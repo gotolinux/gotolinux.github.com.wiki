@@ -26,24 +26,26 @@ He gets a good start on it, and all is well. While he could wait for the task sy
   $ File Civics1012.lyx
 ```
 
-Then in the central file system (wherever that may be in the file hierarchy is yet to be determined), at least two entries will be made, a checksum entry for the contents of the file and a GUID which points to the checksum entry. While 128 bit cryptographic hash functions would be sufficient, for increased protection from collision we use 256 bit hashes. The GUID is a double GUID (two standard GUIDs put together). To further compress the file name size we convert the 256 bit hash, not to hexadecimal, but to base 36 (or 32?).
+Then in the central file system (wherever that may be in the file hierarchy is yet to be determined), at least two entries will be made, a checksum entry for the contents of the file and a GUID which points to the checksum entry. While 128 bit cryptographic hash functions would be sufficient, for increased protection from collision we use 256 bit hashes. The GUID is a double GUID (two standard GUIDs put together). To further compress the file name size we convert the 256 bit hash, not to hexadecimal, but to base 36 (or 32?). In addition the directories are sub-categorized by the first four digits into two sub-directories. This helps prevent any single directory from having a huge number of files.
 
 ```
   /Index/
     csum/
-      70e7c7533d94c4067eabfbe424b15cad2ec7a864520ea65e691f46a2eff4e7bd
+      70/e7/70e7c7533d94c4067eabfbe424b15cad2ec7a864520ea65e691f46a2eff4e7bd
     guid/
-      550e8400e29b41d4a716446655440000550e8400e29b41d4a716446655440000 ->
-          /Index/csum/70e7c7533d94c4067eabfbe424b15cad2ec7a864520ea65e691f46a2eff4e7bd
+      55/0e/550e8400e29b41d4a716446655440000550e8400e29b41d4a716446655440000 ->
+        /Index/csum/70/e7/70e7c7533d94c4067eabfbe424b15cad2ec7a864520ea65e691f46a2eff4e7bd
+```
 
-In addition the original file has been replaced with a link to the GUID.
+The original file is then replaced with a link to the GUID.
 
 ```
   Content/
     Files/
       Users/
         bob/
-          Civics1012.lyx -> /Index/guid/550e8400-e29b-41d4-a716-446655440000
+          Civics1012.lyx -> 
+            /Index/guid/55/0e/550e8400e29b41d4a716446655440000550e8400e29b41d4a716446655440000
 ```
 
 Now the file is uniquely identified and no two identical files will ever take up more that one copy on disk. Yet any number of links to the one file can be made, and are automatically handled.
