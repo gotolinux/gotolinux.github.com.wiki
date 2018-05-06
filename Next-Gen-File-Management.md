@@ -26,15 +26,15 @@ He gets a good start on it, and all is well. While he could wait for the task sy
   $ File Civics1012.lyx
 ```
 
-Then in the central file system (wherever that may be in the file hierarchy is yet to be determined), at least two entries will be made, a checksum entry for the contents of the file and a GUID which points to the checksum entry.
+Then in the central file system (wherever that may be in the file hierarchy is yet to be determined), at least two entries will be made, a checksum entry for the contents of the file and a GUID which points to the checksum entry. While 128 bit cryptographic hash functions would be sufficient, for increased protection from collision we use 256 bit hashes. The GUID is a double GUID (two standard GUIDs put together). To further compress the file name size we convert the 256 bit hash, not to hexadecimal, but to base 36 (or 32?).
 
 ```
   /Index/
     csum/
-      2fd4e1c6-7a2d28fc-ed849ee1-bb76e739-1b93eb12
+      70e7c7533d94c4067eabfbe424b15cad2ec7a864520ea65e691f46a2eff4e7bd
     guid/
-      550e8400-e29b-41d4-a716-446655440000 -> /Index/csum/2fd4e1c6-7a2d28fc-ed849ee1-bb76e739-1b93eb12
-```
+      550e8400e29b41d4a716446655440000550e8400e29b41d4a716446655440000 ->
+          /Index/csum/70e7c7533d94c4067eabfbe424b15cad2ec7a864520ea65e691f46a2eff4e7bd
 
 In addition the original file has been replaced with a link to the GUID.
 
@@ -53,17 +53,13 @@ One thing we will likely need to do though to ensure system efficiency, is to la
 ```
   Index/
     csum/
-      2fd4e1c6/
-        7a2d28fc/
-          ed849ee1/
-            bb76e739/
-              1b93eb12
+      2f/
+        d4/
+          e1c6-7a2d28fc-ed849ee1-bb76e739-1b93eb12
     guid/
-      550e8400/
-        e29b/
-          41d4/
-            a716/
-              446655440000 -> /Index/csum/2fd4e1c6/7a2d28fc/ed849ee1/bb76e739/1b93eb12
+      55/
+        0e/
+          8400-e29b-41d4-a716-446655440000 -> /Index/csum/2f/d4/e1c6-7a2d28fc-ed849ee1-bb76e739-1b93eb12
 ```
 
 The exact numeracy of these ids can be worked out later to optimize performance.
