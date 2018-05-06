@@ -13,11 +13,9 @@ Second, GotoLinux will use a storage scheme that will keep copies of all (stand-
 For example, lets say *Bob* has a school paper to write. It's for Civics class and is due in 10-12, so he calls it `Civics1012.lyx`.
 
 ```
-  Content/
-    Files/
-      Users/
-        bob/
-          Civics1012.lyx
+  home/
+    bob/
+      Civics1012.lyx
 ```
 
 He gets a good start on it, and all is well. While he could wait for the task system (e.g. cron job) to get around to filing his new document automatically, perhaps he is an adept system manager and decides to do it manually, with something like:
